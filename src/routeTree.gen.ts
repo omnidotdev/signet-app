@@ -9,6 +9,7 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
+import { Route as SigninRouteImport } from './routes/signin'
 import { Route as PricingRouteImport } from './routes/pricing'
 import { Route as AuthRouteImport } from './routes/_auth'
 import { Route as IndexRouteImport } from './routes/index'
@@ -58,6 +59,11 @@ import { Route as ApiSignetSignTokenOtpRequestRouteImport } from './routes/api/s
 import { Route as ApiSignetDocumentsIdSignersSignerIdRouteImport } from './routes/api/signet/documents/$id/signers/$signerId'
 import { Route as ApiSignetDocumentsIdSignAsMeDeclineRouteImport } from './routes/api/signet/documents/$id/sign-as-me/decline'
 
+const SigninRoute = SigninRouteImport.update({
+  id: '/signin',
+  path: '/signin',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const PricingRoute = PricingRouteImport.update({
   id: '/pricing',
   path: '/pricing',
@@ -331,6 +337,7 @@ const ApiSignetDocumentsIdSignAsMeDeclineRoute =
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/pricing': typeof PricingRoute
+  '/signin': typeof SigninRoute
   '/@{$workspaceSlug}': typeof AuthAtChar123workspaceSlugChar125RouteWithChildren
   '/dashboard': typeof AuthDashboardRoute
   '/profile': typeof AuthProfileRoute
@@ -380,6 +387,7 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/pricing': typeof PricingRoute
+  '/signin': typeof SigninRoute
   '/dashboard': typeof AuthDashboardRoute
   '/profile': typeof AuthProfileRoute
   '/sign/$token': typeof SignTokenRoute
@@ -429,6 +437,7 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/_auth': typeof AuthRouteWithChildren
   '/pricing': typeof PricingRoute
+  '/signin': typeof SigninRoute
   '/_auth/@{$workspaceSlug}': typeof AuthAtChar123workspaceSlugChar125RouteWithChildren
   '/_auth/dashboard': typeof AuthDashboardRoute
   '/_auth/profile': typeof AuthProfileRoute
@@ -480,6 +489,7 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/pricing'
+    | '/signin'
     | '/@{$workspaceSlug}'
     | '/dashboard'
     | '/profile'
@@ -529,6 +539,7 @@ export interface FileRouteTypes {
   to:
     | '/'
     | '/pricing'
+    | '/signin'
     | '/dashboard'
     | '/profile'
     | '/sign/$token'
@@ -577,6 +588,7 @@ export interface FileRouteTypes {
     | '/'
     | '/_auth'
     | '/pricing'
+    | '/signin'
     | '/_auth/@{$workspaceSlug}'
     | '/_auth/dashboard'
     | '/_auth/profile'
@@ -628,6 +640,7 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AuthRoute: typeof AuthRouteWithChildren
   PricingRoute: typeof PricingRoute
+  SigninRoute: typeof SigninRoute
   SignTokenRoute: typeof SignTokenRoute
   ApiAuthSplatRoute: typeof ApiAuthSplatRoute
   ApiSignetDocumentsRoute: typeof ApiSignetDocumentsRouteWithChildren
@@ -640,6 +653,13 @@ export interface RootRouteChildren {
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
+    '/signin': {
+      id: '/signin'
+      path: '/signin'
+      fullPath: '/signin'
+      preLoaderRoute: typeof SigninRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/pricing': {
       id: '/pricing'
       path: '/pricing'
@@ -1181,6 +1201,7 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AuthRoute: AuthRouteWithChildren,
   PricingRoute: PricingRoute,
+  SigninRoute: SigninRoute,
   SignTokenRoute: SignTokenRoute,
   ApiAuthSplatRoute: ApiAuthSplatRoute,
   ApiSignetDocumentsRoute: ApiSignetDocumentsRouteWithChildren,
