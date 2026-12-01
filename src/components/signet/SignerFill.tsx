@@ -863,7 +863,7 @@ const SignerFill = ({
       {/* On wide screens the document takes the main column and the signing
           controls stay in view beside it; on narrow ones they stack */}
       <div className="mt-6 grid gap-6 lg:grid-cols-3 lg:items-start">
-        <aside className="lg:sticky lg:top-20 lg:order-2 lg:max-h-screen lg:overflow-y-auto lg:pb-24">
+        <aside className="lg:sticky lg:top-20 lg:order-2 lg:max-h-screen lg:overflow-y-auto lg:overscroll-contain lg:pb-24">
           {/* Adopt signature */}
           <div
             ref={adoptRef}

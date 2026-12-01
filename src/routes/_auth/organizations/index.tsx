@@ -1,3 +1,8 @@
+import {
+  WorkspaceAvatar,
+  WorkspaceLabel,
+  toWorkspaceOption,
+} from "@omnidotdev/thornberry/workspace-switcher";
 import { Link, createFileRoute } from "@tanstack/react-router";
 
 import CreateWorkspaceButton from "@/components/workspaces/CreateWorkspaceButton";
@@ -8,8 +13,8 @@ export const Route = createFileRoute("/_auth/organizations/")({
 });
 
 /**
- * Organizations list page.
- * Shows all organizations the user is a member of.
+ * Workspaces list page.
+ * Shows all workspaces the user is a member of.
  */
 function OrganizationsPage() {
   const { workspaces } = useWorkspace();
@@ -30,13 +35,13 @@ function OrganizationsPage() {
             params={{ workspaceSlug: org.slug }}
             className="block rounded-lg border p-4 transition-colors hover:bg-muted"
           >
-            <div className="flex items-center justify-between">
-              <h2 className="font-semibold">{org.slug}</h2>
-              {org.type === "personal" && (
-                <span className="rounded bg-muted px-2 py-1 text-xs">
-                  Personal
-                </span>
-              )}
+            <div className="flex min-w-0 items-center gap-3">
+              <WorkspaceAvatar workspace={org} size="md" />
+              <WorkspaceLabel
+                workspace={toWorkspaceOption(org, {
+                  name: org.name || org.slug,
+                })}
+              />
             </div>
             <p className="mt-1 text-muted-foreground text-sm">
               {org.roles.join(", ")}

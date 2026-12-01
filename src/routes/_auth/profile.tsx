@@ -1,3 +1,8 @@
+import {
+  WorkspaceAvatar,
+  WorkspaceLabel,
+  toWorkspaceOption,
+} from "@omnidotdev/thornberry/workspace-switcher";
 import { Link, createFileRoute } from "@tanstack/react-router";
 
 import ApiKeysSection from "@/components/signet/ApiKeysSection";
@@ -36,13 +41,13 @@ const ProfilePage = () => {
               key={workspace.id}
               className="flex flex-wrap items-center justify-between gap-3 rounded-xl border p-4"
             >
-              <span className="min-w-0 break-words font-medium">
-                {workspace.slug}
-                {workspace.type === "personal" && (
-                  <span className="ml-2 rounded-full bg-muted px-2 py-0.5 font-medium text-muted-foreground text-xs">
-                    Personal
-                  </span>
-                )}
+              <span className="flex min-w-0 flex-1 items-center gap-3">
+                <WorkspaceAvatar workspace={workspace} size="md" />
+                <WorkspaceLabel
+                  workspace={toWorkspaceOption(workspace, {
+                    name: workspace.name || workspace.slug,
+                  })}
+                />
               </span>
               <Link
                 to="/@{$workspaceSlug}/~/billing"

@@ -40,6 +40,8 @@ function WorkspaceLayout() {
       ? {
           id: fallbackOrg.id,
           slug: fallbackOrg.slug,
+          name: fallbackOrg.name,
+          logo: fallbackOrg.logo,
           type: fallbackOrg.type,
           roles: [],
           teams: [],
