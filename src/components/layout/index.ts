@@ -6,5 +6,7 @@ export * from "./Header";
 export { default as Header } from "./Header";
 export * from "./NotFound";
 export { default as NotFound } from "./NotFound";
+export * from "./NotFoundState";
+export { default as NotFoundState } from "./NotFoundState";
 export * from "./ThemeToggle";
 export { default as ThemeToggle } from "./ThemeToggle";

@@ -1,6 +1,6 @@
 import { Link, createFileRoute } from "@tanstack/react-router";
 
-import { useResource, useWorkspace } from "@/lib/context";
+import { useCurrentWorkspace, useResource } from "@/lib/context";
 
 export const Route = createFileRoute("/_auth/@{$workspaceSlug}/")({
   component: WorkspaceHome,
@@ -13,12 +13,8 @@ export const Route = createFileRoute("/_auth/@{$workspaceSlug}/")({
  */
 function WorkspaceHome() {
   const { workspaceSlug } = Route.useParams();
-  const { workspaces } = useWorkspace();
+  const org = useCurrentWorkspace();
   const { resources } = useResource();
-
-  const org = workspaces.find((o) => o.slug === workspaceSlug);
-
-  if (!org) return null;
 
   return (
     <div className="container mx-auto py-8">
@@ -29,9 +25,11 @@ function WorkspaceHome() {
             <span className="rounded bg-muted px-2 py-1 text-xs">Personal</span>
           )}
         </div>
-        <p className="mt-1 text-muted-foreground">
-          Roles: {org.roles.join(", ")}
-        </p>
+        {org.roles.length > 0 && (
+          <p className="mt-1 text-muted-foreground">
+            Roles: {org.roles.join(", ")}
+          </p>
+        )}
       </div>
 
       <div className="grid gap-6 md:grid-cols-2">

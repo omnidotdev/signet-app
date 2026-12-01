@@ -1,8 +1,13 @@
 import { useQuery } from "@tanstack/react-query";
-import { Outlet, createFileRoute } from "@tanstack/react-router";
+import { Link, Outlet, createFileRoute } from "@tanstack/react-router";
 import { useEffect } from "react";
 
-import { useWorkspace } from "@/lib/context";
+import { NotFoundState, notFoundActionClassName } from "@/components/layout";
+import {
+  CurrentWorkspaceProvider,
+  ResourceProvider,
+  useWorkspace,
+} from "@/lib/context";
 import { getOrganizationBySlug } from "@/server/functions/organizations";
 
 import type { Workspace } from "@/lib/context";
@@ -18,6 +23,8 @@ export const Route = createFileRoute("/_auth/@{$workspaceSlug}")({
  * Workspace layout.
  * Wraps all routes under the workspace handle (`/@{$workspaceSlug}/`). An org is
  * 1:1 with a workspace, so the `@handle` IS the workspace, one level deep.
+ * Pages under it render only once the workspace resolves, and read it through
+ * `useCurrentWorkspace`
  */
 function WorkspaceLayout() {
   const { workspaceSlug } = Route.useParams();
@@ -34,15 +41,17 @@ function WorkspaceLayout() {
     enabled: !claimOrg,
   });
 
+  // The lookup answers an unknown slug with an empty body, so only a result
+  // carrying an id and slug is a workspace
   const org: Workspace | undefined =
     claimOrg ??
-    (fallbackOrg
+    (fallbackOrg?.id && fallbackOrg.slug
       ? {
           id: fallbackOrg.id,
           slug: fallbackOrg.slug,
-          name: fallbackOrg.name,
+          name: fallbackOrg.name ?? "",
           logo: fallbackOrg.logo,
-          type: fallbackOrg.type,
+          type: fallbackOrg.type === "personal" ? "personal" : "team",
           roles: [],
           teams: [],
         }
@@ -54,20 +63,36 @@ function WorkspaceLayout() {
     }
   }, [claimOrg, activeWorkspace?.id, setActiveWorkspace]);
 
-  if (!org && isResolvingFallback) return null;
-
-  if (!org) {
+  if (!org && isResolvingFallback) {
     return (
-      <div className="container mx-auto py-8">
-        <h1 className="font-bold text-2xl text-destructive">
-          Workspace not found
-        </h1>
-        <p className="mt-2 text-muted-foreground">
-          You don't have access to workspace "{workspaceSlug}"
-        </p>
+      <div className="container mx-auto py-8" aria-busy="true">
+        <div className="h-8 w-48 animate-pulse rounded bg-muted" />
+        <div className="mt-3 h-4 w-72 animate-pulse rounded bg-muted" />
       </div>
     );
   }
 
-  return <Outlet />;
+  if (!org) {
+    return (
+      <NotFoundState
+        title="Workspace not found"
+        description={`The workspace "${workspaceSlug}" doesn't exist or you don't have access to it.`}
+        action={
+          <Link to="/organizations" className={notFoundActionClassName}>
+            View your workspaces
+          </Link>
+        }
+      />
+    );
+  }
+
+  // Signet has no resources nested under a workspace yet, so the list is empty
+  // and a resource URL reads as not found rather than crashing
+  return (
+    <CurrentWorkspaceProvider workspace={org}>
+      <ResourceProvider resources={[]}>
+        <Outlet />
+      </ResourceProvider>
+    </CurrentWorkspaceProvider>
+  );
 }

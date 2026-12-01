@@ -1,6 +1,6 @@
 import { Link, createFileRoute } from "@tanstack/react-router";
 
-import { useResource, useWorkspace } from "@/lib/context";
+import { useCurrentWorkspace, useResource } from "@/lib/context";
 
 export const Route = createFileRoute("/_auth/@{$workspaceSlug}/$resourceSlug/")(
   {
@@ -14,7 +14,7 @@ export const Route = createFileRoute("/_auth/@{$workspaceSlug}/$resourceSlug/")(
  */
 function ResourceHome() {
   const { workspaceSlug, resourceSlug } = Route.useParams();
-  const { activeWorkspace } = useWorkspace();
+  const workspace = useCurrentWorkspace();
   const { resources } = useResource();
 
   const resource = resources.find((r) => r.slug === resourceSlug);
@@ -30,7 +30,7 @@ function ResourceHome() {
           params={{ workspaceSlug }}
           className="hover:text-foreground"
         >
-          {activeWorkspace?.slug}
+          {workspace.slug}
         </Link>
         <span className="mx-2">/</span>
         <span className="text-foreground">{resource.slug}</span>

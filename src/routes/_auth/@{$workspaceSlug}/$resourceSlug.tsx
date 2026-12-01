@@ -1,11 +1,10 @@
-import { Outlet, createFileRoute } from "@tanstack/react-router";
+import { Link, Outlet, createFileRoute } from "@tanstack/react-router";
 
+import { NotFoundState, notFoundActionClassName } from "@/components/layout";
 import { useResource } from "@/lib/context";
 
 export const Route = createFileRoute("/_auth/@{$workspaceSlug}/$resourceSlug")({
   beforeLoad: async ({ params }) => {
-    // Validate resource exists and user has access
-    // This would typically fetch from API or check context
     return { resourceSlug: params.resourceSlug };
   },
   component: ResourceLayout,
@@ -16,24 +15,30 @@ export const Route = createFileRoute("/_auth/@{$workspaceSlug}/$resourceSlug")({
  * Wraps all routes under a nested resource
  * (`/@{$workspaceSlug}/$resourceSlug/`). The resource is a flat, user-minted
  * item under the workspace handle, and demonstrates how the `~` admin sentinel
- * composes again at a nested level.
+ * composes again at a nested level. A slug that matches no resource the
+ * workspace lists renders a not-found state with a way back
  */
 function ResourceLayout() {
-  const { resourceSlug } = Route.useParams();
+  const { workspaceSlug, resourceSlug } = Route.useParams();
   const { resources } = useResource();
 
   const resource = resources.find((r) => r.slug === resourceSlug);
 
   if (!resource) {
     return (
-      <div className="container mx-auto py-8">
-        <h1 className="font-bold text-2xl text-destructive">
-          Resource not found
-        </h1>
-        <p className="mt-2 text-muted-foreground">
-          Resource "{resourceSlug}" doesn't exist or you don't have access.
-        </p>
-      </div>
+      <NotFoundState
+        title="Resource not found"
+        description={`"${resourceSlug}" doesn't exist in this workspace or you don't have access to it.`}
+        action={
+          <Link
+            to="/@{$workspaceSlug}"
+            params={{ workspaceSlug }}
+            className={notFoundActionClassName}
+          >
+            Back to workspace
+          </Link>
+        }
+      />
     );
   }
 
