@@ -2,6 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 
 import { signetApiUrl } from "@/lib/signet/config";
 import { ownerHeaders } from "@/lib/signet/ownerHeaders";
+import { signetFetch } from "@/lib/signet/signetFetch";
 
 /**
  * Proxy uploading a new version of one of the owner's documents to the Signet
@@ -11,7 +12,7 @@ export const Route = createFileRoute("/api/signet/documents/$id/revise")({
   server: {
     handlers: {
       POST: async ({ request, params }) =>
-        fetch(
+        signetFetch(
           `${signetApiUrl()}/api/documents/${encodeURIComponent(params.id)}/revise`,
           {
             method: "POST",

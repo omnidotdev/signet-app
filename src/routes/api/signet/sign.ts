@@ -1,6 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 
 import { signetApiUrl } from "@/lib/signet/config";
+import { signetFetch } from "@/lib/signet/signetFetch";
 
 /**
  * Proxy the stateless quick-sign to the Signet API, server-side, so the browser
@@ -11,7 +12,7 @@ export const Route = createFileRoute("/api/signet/sign")({
   server: {
     handlers: {
       POST: async ({ request }) =>
-        fetch(`${signetApiUrl()}/api/sign`, {
+        signetFetch(`${signetApiUrl()}/api/sign`, {
           method: "POST",
           body: request.body,
           headers: {

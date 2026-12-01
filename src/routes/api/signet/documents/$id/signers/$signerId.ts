@@ -2,6 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 
 import { signetApiUrl } from "@/lib/signet/config";
 import { ownerHeaders } from "@/lib/signet/ownerHeaders";
+import { signetFetch } from "@/lib/signet/signetFetch";
 
 /**
  * Proxy signer changes to the Signet API, server-side, forwarding the signed-in
@@ -19,7 +20,7 @@ export const Route = createFileRoute(
     handlers: {
       POST: async ({ request, params }) => {
         const body = await request.text();
-        return fetch(
+        return signetFetch(
           `${signetApiUrl()}/api/documents/${params.id}/signers/${params.signerId}`,
           {
             method: "POST",
@@ -33,7 +34,7 @@ export const Route = createFileRoute(
       },
       PATCH: async ({ request, params }) => {
         const body = await request.text();
-        return fetch(
+        return signetFetch(
           `${signetApiUrl()}/api/documents/${params.id}/signers/${params.signerId}`,
           {
             method: "PATCH",
@@ -46,7 +47,7 @@ export const Route = createFileRoute(
         );
       },
       DELETE: async ({ request, params }) =>
-        fetch(
+        signetFetch(
           `${signetApiUrl()}/api/documents/${params.id}/signers/${params.signerId}`,
           {
             method: "DELETE",

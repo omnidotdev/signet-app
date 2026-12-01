@@ -2,6 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 
 import { signetApiUrl } from "@/lib/signet/config";
 import { ownerHeaders } from "@/lib/signet/ownerHeaders";
+import { signetFetch } from "@/lib/signet/signetFetch";
 
 /**
  * Proxy the signed-in user's saved signature to and from the Signet API,
@@ -11,11 +12,11 @@ export const Route = createFileRoute("/api/signet/me/signature")({
   server: {
     handlers: {
       GET: async ({ request }) =>
-        fetch(`${signetApiUrl()}/api/me/signature`, {
+        signetFetch(`${signetApiUrl()}/api/me/signature`, {
           headers: await ownerHeaders(request.headers),
         }),
       PUT: async ({ request }) =>
-        fetch(`${signetApiUrl()}/api/me/signature`, {
+        signetFetch(`${signetApiUrl()}/api/me/signature`, {
           method: "PUT",
           body: request.body,
           headers: {

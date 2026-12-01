@@ -2,6 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 
 import { signetApiUrl } from "@/lib/signet/config";
 import { forwardedClientHeaders } from "@/lib/signet/forwardedClientHeaders";
+import { signetFetch } from "@/lib/signet/signetFetch";
 
 /**
  * Proxy a signer's fill data and signature submission to the Signet API,
@@ -15,13 +16,13 @@ export const Route = createFileRoute("/api/signet/sign/$token")({
       // the signer has entered one (kept in a header, never the URL)
       GET: async ({ request, params }) => {
         const code = request.headers.get("x-signet-access-code");
-        return fetch(`${signetApiUrl()}/api/sign/${params.token}`, {
+        return signetFetch(`${signetApiUrl()}/api/sign/${params.token}`, {
           headers: code ? { "x-signet-access-code": code } : {},
         });
       },
       // the signer applies their signature
       POST: async ({ request, params }) =>
-        fetch(`${signetApiUrl()}/sign/${params.token}`, {
+        signetFetch(`${signetApiUrl()}/sign/${params.token}`, {
           method: "POST",
           body: request.body,
           headers: {
