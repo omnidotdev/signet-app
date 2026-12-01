@@ -1,64 +1,87 @@
+import { useQuery } from "@tanstack/react-query";
 import { Link, createFileRoute } from "@tanstack/react-router";
 
 import { ManageSubscription } from "@/components/profile";
 import { hasPaidPlans } from "@/lib/billing/paidPlans";
-import { useWorkspace } from "@/lib/context";
-import { getOrganizationBySlug } from "@/server/functions/organizations";
+import { planLabel } from "@/lib/billing/planLabel";
+import { useCurrentWorkspace } from "@/lib/context";
+import { getEntitlements } from "@/server/functions/entitlements";
 import { getPrices } from "@/server/functions/prices";
 import { getSubscription } from "@/server/functions/subscriptions";
 
 export const Route = createFileRoute("/_auth/@{$workspaceSlug}/~/billing")({
-  loader: async ({ params }) => {
-    const organization = await getOrganizationBySlug({
-      data: { slug: params.workspaceSlug },
-    }).catch(() => null);
-
-    if (!organization?.id) return { subscription: null, canUpgrade: false };
-
-    // The live subscription decides whether there is a plan to manage, and the
-    // same price list the pricing page reads decides whether there is a paid
-    // plan to upgrade to
-    const [subscription, prices] = await Promise.all([
-      getSubscription({ data: { organizationId: organization.id } }).catch(
-        () => null,
-      ),
-      getPrices().catch(() => []),
-    ]);
-
-    return { subscription, canUpgrade: hasPaidPlans(prices) };
-  },
   component: WorkspaceBillingPage,
 });
 
 /**
- * Workspace billing page. Buying, changing, and canceling the plan happen on
- * the Omni account hub, which returns here
+ * Workspace billing page: the plan the workspace is on, read from its live
+ * subscription and the tier its entitlements grant. Buying, changing, and
+ * canceling the plan happen on the Omni account hub, which returns here
  */
 function WorkspaceBillingPage() {
-  const { workspaceSlug } = Route.useParams();
-  const { workspaces } = useWorkspace();
-  const { subscription, canUpgrade } = Route.useLoaderData();
+  const org = useCurrentWorkspace();
 
-  const org = workspaces.find((o) => o.slug === workspaceSlug);
+  const subscription = useQuery({
+    queryKey: ["signet", "subscription", org.id],
+    queryFn: () =>
+      getSubscription({ data: { organizationId: org.id } }).catch(() => null),
+  });
 
-  if (!org) return null;
+  // The tier the workspace's entitlements grant, so a plan granted without a
+  // subscription (a comp) shows as that plan rather than Free
+  const entitlements = useQuery({
+    queryKey: ["signet", "entitlements", org.id],
+    queryFn: () =>
+      getEntitlements({
+        data: {
+          entityType: "organization",
+          entityId: org.id,
+          productId: "signet",
+        },
+      }).catch(() => null),
+  });
+
+  // The same price list the pricing page reads decides whether there is a
+  // paid plan to upgrade to
+  const prices = useQuery({
+    queryKey: ["signet", "prices"],
+    queryFn: () => getPrices().catch(() => []),
+  });
+
+  const isPlanLoading = subscription.isPending || entitlements.isPending;
+
+  const plan = planLabel({
+    subscriptionName: subscription.data?.product?.name,
+    subscriptionDescription: subscription.data?.product?.description,
+    tier: entitlements.data?.entitlements?.find((e) => e.featureKey === "tier")
+      ?.value,
+  });
+
+  const canUpgrade = !plan.paid && hasPaidPlans(prices.data ?? []);
 
   return (
     <div className="container mx-auto py-8">
       <h1 className="mb-6 font-bold text-2xl">Billing</h1>
 
-      <div className="space-y-6">
-        {/* Current Plan */}
-        <section className="rounded-lg border p-6">
-          <h2 className="mb-4 font-semibold text-lg">Current Plan</h2>
-          <div className="flex items-center justify-between">
+      <section className="rounded-lg border p-6" aria-busy={isPlanLoading}>
+        <h2 className="mb-4 font-semibold text-lg">Current Plan</h2>
+        {isPlanLoading ? (
+          <div>
+            <span className="sr-only">Loading plan</span>
+            <div className="h-8 w-32 animate-pulse rounded bg-muted" />
+            <div className="mt-2 h-4 w-64 animate-pulse rounded bg-muted" />
+          </div>
+        ) : (
+          <div className="flex flex-wrap items-center justify-between gap-4">
             <div>
-              <p className="font-bold text-2xl">Free</p>
-              <p className="text-muted-foreground text-sm">
-                Basic features for personal use
-              </p>
+              <p className="font-bold text-2xl">{plan.name}</p>
+              {plan.description && (
+                <p className="text-muted-foreground text-sm">
+                  {plan.description}
+                </p>
+              )}
             </div>
-            {subscription ? (
+            {subscription.data ? (
               <ManageSubscription workspaceSlug={org.slug} />
             ) : (
               canUpgrade && (
@@ -71,32 +94,8 @@ function WorkspaceBillingPage() {
               )
             )}
           </div>
-        </section>
-
-        {/* Usage Placeholder */}
-        <section className="rounded-lg border p-6">
-          <h2 className="mb-4 font-semibold text-lg">Usage</h2>
-          <p className="text-muted-foreground text-sm">
-            Usage metrics will appear here once entitlements are configured via
-            Aether.
-          </p>
-        </section>
-
-        {/* Integration Note */}
-        <section className="rounded-lg border border-dashed p-6">
-          <h2 className="mb-2 font-semibold text-lg">Integration Guide</h2>
-          <p className="text-muted-foreground text-sm">
-            This page is a placeholder for workspace billing. To enable full
-            billing functionality:
-          </p>
-          <ol className="mt-2 list-inside list-decimal space-y-1 text-muted-foreground text-sm">
-            <li>Configure Aether for entitlement management</li>
-            <li>
-              Set up plans, which are bought and managed on the Omni account hub
-            </li>
-          </ol>
-        </section>
-      </div>
+        )}
+      </section>
     </div>
   );
 }

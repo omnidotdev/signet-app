@@ -99,6 +99,41 @@ export function useWorkspace() {
   return context;
 }
 
+const CurrentWorkspaceContext = createContext<Workspace | null>(null);
+
+/**
+ * Provide the workspace a `/@{$workspaceSlug}` route resolved, whether from
+ * the JWT claims or the live lookup for a workspace the claims do not list yet.
+ * The workspace layout renders its pages only once the workspace resolves
+ */
+export function CurrentWorkspaceProvider({
+  workspace,
+  children,
+}: {
+  workspace: Workspace;
+  children: ReactNode;
+}) {
+  return (
+    <CurrentWorkspaceContext.Provider value={workspace}>
+      {children}
+    </CurrentWorkspaceContext.Provider>
+  );
+}
+
+/**
+ * Hook to access the workspace the current `/@{$workspaceSlug}` page belongs
+ * to. Must be used within CurrentWorkspaceProvider (the workspace layout)
+ */
+export function useCurrentWorkspace(): Workspace {
+  const workspace = useContext(CurrentWorkspaceContext);
+  if (!workspace) {
+    throw new Error(
+      "useCurrentWorkspace must be used within a CurrentWorkspaceProvider",
+    );
+  }
+  return workspace;
+}
+
 /**
  * Parse workspace claims from IDP ID token.
  * Claims are namespaced under https://manifold.omni.dev/@omni/claims/organizations

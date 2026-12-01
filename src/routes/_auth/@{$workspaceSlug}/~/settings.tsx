@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 
-import { useWorkspace } from "@/lib/context";
+import { useCurrentWorkspace } from "@/lib/context";
 
 export const Route = createFileRoute("/_auth/@{$workspaceSlug}/~/settings")({
   component: WorkspaceSettingsPage,
@@ -10,12 +10,7 @@ export const Route = createFileRoute("/_auth/@{$workspaceSlug}/~/settings")({
  * Workspace settings page.
  */
 function WorkspaceSettingsPage() {
-  const { workspaceSlug } = Route.useParams();
-  const { workspaces } = useWorkspace();
-
-  const org = workspaces.find((o) => o.slug === workspaceSlug);
-
-  if (!org) return null;
+  const org = useCurrentWorkspace();
 
   const isPersonal = org.type === "personal";
 
