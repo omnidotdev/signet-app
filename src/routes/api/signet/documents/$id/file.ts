@@ -2,6 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 
 import { signetApiUrl } from "@/lib/signet/config";
 import { ownerHeaders } from "@/lib/signet/ownerHeaders";
+import { signetFetch } from "@/lib/signet/signetFetch";
 
 /**
  * Proxy the document file (signed if sealed, else the original) to the Signet
@@ -15,7 +16,7 @@ export const Route = createFileRoute("/api/signet/documents/$id/file")({
     handlers: {
       GET: async ({ request, params }) => {
         const search = new URL(request.url).search;
-        return fetch(
+        return signetFetch(
           `${signetApiUrl()}/api/documents/${params.id}/file${search}`,
           { headers: await ownerHeaders(request.headers) },
         );

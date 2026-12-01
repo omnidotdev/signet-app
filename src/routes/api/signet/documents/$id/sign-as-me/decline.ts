@@ -2,6 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 
 import { signetApiUrl } from "@/lib/signet/config";
 import { ownerHeaders } from "@/lib/signet/ownerHeaders";
+import { signetFetch } from "@/lib/signet/signetFetch";
 
 /**
  * Proxy an in-app decline to the Signet API, forwarding the signed-in user so
@@ -13,7 +14,7 @@ export const Route = createFileRoute(
   server: {
     handlers: {
       POST: async ({ request, params }) =>
-        fetch(
+        signetFetch(
           `${signetApiUrl()}/api/documents/${params.id}/sign-as-me/decline`,
           {
             method: "POST",

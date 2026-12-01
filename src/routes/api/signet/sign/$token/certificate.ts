@@ -1,6 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 
 import { signetApiUrl } from "@/lib/signet/config";
+import { signetFetch } from "@/lib/signet/signetFetch";
 
 /**
  * Proxy the signer's Certificate of Completion download to the Signet API,
@@ -11,7 +12,7 @@ export const Route = createFileRoute("/api/signet/sign/$token/certificate")({
   server: {
     handlers: {
       GET: async ({ params }) =>
-        fetch(`${signetApiUrl()}/sign/${params.token}/certificate`),
+        signetFetch(`${signetApiUrl()}/sign/${params.token}/certificate`),
     },
   },
 });

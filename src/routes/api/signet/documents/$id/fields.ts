@@ -2,6 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 
 import { signetApiUrl } from "@/lib/signet/config";
 import { ownerHeaders } from "@/lib/signet/ownerHeaders";
+import { signetFetch } from "@/lib/signet/signetFetch";
 
 /**
  * Proxy "replace a draft's fields" to the Signet API, forwarding the signed-in
@@ -11,7 +12,7 @@ export const Route = createFileRoute("/api/signet/documents/$id/fields")({
   server: {
     handlers: {
       PUT: async ({ request, params }) =>
-        fetch(`${signetApiUrl()}/api/documents/${params.id}/fields`, {
+        signetFetch(`${signetApiUrl()}/api/documents/${params.id}/fields`, {
           method: "PUT",
           body: request.body,
           headers: {

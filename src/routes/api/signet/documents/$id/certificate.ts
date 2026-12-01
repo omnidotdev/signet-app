@@ -2,6 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 
 import { signetApiUrl } from "@/lib/signet/config";
 import { ownerHeaders } from "@/lib/signet/ownerHeaders";
+import { signetFetch } from "@/lib/signet/signetFetch";
 
 /**
  * Proxy the Certificate of Completion for a completed document to the Signet
@@ -12,9 +13,12 @@ export const Route = createFileRoute("/api/signet/documents/$id/certificate")({
   server: {
     handlers: {
       GET: async ({ request, params }) =>
-        fetch(`${signetApiUrl()}/api/documents/${params.id}/certificate`, {
-          headers: await ownerHeaders(request.headers),
-        }),
+        signetFetch(
+          `${signetApiUrl()}/api/documents/${params.id}/certificate`,
+          {
+            headers: await ownerHeaders(request.headers),
+          },
+        ),
     },
   },
 });

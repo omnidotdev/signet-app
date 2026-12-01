@@ -2,6 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 
 import { signetApiUrl } from "@/lib/signet/config";
 import { forwardedClientHeaders } from "@/lib/signet/forwardedClientHeaders";
+import { signetFetch } from "@/lib/signet/signetFetch";
 
 /**
  * Proxy a signer's one-time-code submission to the Signet API. The sign token
@@ -11,7 +12,7 @@ export const Route = createFileRoute("/api/signet/sign/$token/otp/verify")({
   server: {
     handlers: {
       POST: async ({ request, params }) =>
-        fetch(`${signetApiUrl()}/api/sign/${params.token}/otp/verify`, {
+        signetFetch(`${signetApiUrl()}/api/sign/${params.token}/otp/verify`, {
           method: "POST",
           body: request.body,
           headers: {

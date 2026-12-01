@@ -2,6 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 
 import { signetApiUrl } from "@/lib/signet/config";
 import { ownerHeaders } from "@/lib/signet/ownerHeaders";
+import { signetFetch } from "@/lib/signet/signetFetch";
 
 /**
  * Proxy an owner-scoped signed-PDF download, server-side, forwarding the
@@ -13,7 +14,7 @@ export const Route = createFileRoute("/api/signet/documents/$id/signed")({
   server: {
     handlers: {
       GET: async ({ request, params }) =>
-        fetch(`${signetApiUrl()}/dashboard/d/${params.id}/signed`, {
+        signetFetch(`${signetApiUrl()}/dashboard/d/${params.id}/signed`, {
           headers: await ownerHeaders(request.headers),
           redirect: "manual",
         }),

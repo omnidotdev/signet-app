@@ -2,6 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 
 import { signetApiUrl } from "@/lib/signet/config";
 import { ownerHeaders } from "@/lib/signet/ownerHeaders";
+import { signetFetch } from "@/lib/signet/signetFetch";
 
 /**
  * Proxy "send this draft" to the Signet API, server-side, forwarding the
@@ -11,7 +12,7 @@ export const Route = createFileRoute("/api/signet/documents/$id/send")({
   server: {
     handlers: {
       POST: async ({ request, params }) =>
-        fetch(`${signetApiUrl()}/api/documents/${params.id}/send`, {
+        signetFetch(`${signetApiUrl()}/api/documents/${params.id}/send`, {
           method: "POST",
           headers: {
             ...(await ownerHeaders(request.headers)),
