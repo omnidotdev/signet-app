@@ -1,5 +1,41 @@
 # @omnidotdev/signet-app
 
+## 0.9.0
+
+### Minor Changes
+
+- [#99](https://github.com/omnidotdev/signet-app/pull/99) [`26e1ae9`](https://github.com/omnidotdev/signet-app/commit/26e1ae96d104e2fa5dca5ce91a3af27ded384111) Thanks [@coopbri](https://github.com/coopbri)! - Signing in or out of Omni in another app now carries over here
+
+- [#98](https://github.com/omnidotdev/signet-app/pull/98) [`8c001c0`](https://github.com/omnidotdev/signet-app/commit/8c001c052236cd13c28204620c055e5346f4fdc4) Thanks [@coopbri](https://github.com/coopbri)! - Links from Signet to your Omni account (Upgrade, Manage subscription, New workspace) now open it as the same account you use in Signet, even when another account is signed in on the browser
+
+### Patch Changes
+
+- [#101](https://github.com/omnidotdev/signet-app/pull/101) [`93a5f62`](https://github.com/omnidotdev/signet-app/commit/93a5f62930b16b90e85e89a63cae6fcbaffe69a5) Thanks [@coopbri](https://github.com/coopbri)! - A tab left open across an update now moves onto the latest version: coming back to an idle tab reloads it, and while something would be lost (typed text, a running request, or an open dialog) a "Signet has been updated" notice offers a Reload button. A page that hits a file removed by an update reloads once instead of showing an error
+
+- [#105](https://github.com/omnidotdev/signet-app/pull/105) [`53af9ad`](https://github.com/omnidotdev/signet-app/commit/53af9ad5ea6d5d40854ff051f7d013d1479fdac1) Thanks [@coopbri](https://github.com/coopbri)! - The workspace billing page now shows the plan the workspace is actually on, with a loading placeholder until it is known, instead of always reading Free. Workspace and resource pages no longer crash: an unknown workspace or resource shows a not-found message with a way back, and a just-created workspace's pages load instead of staying blank
+
+- [#103](https://github.com/omnidotdev/signet-app/pull/103) [`c6ce95c`](https://github.com/omnidotdev/signet-app/commit/c6ce95cfe4245930130966e15a02f9943a776005) Thanks [@coopbri](https://github.com/coopbri)! - Fixed document, template and signing actions failing when the same request renewed the sign-in, which could also sign the person out at the next renewal
+
+- [#93](https://github.com/omnidotdev/signet-app/pull/93) [`65beaf4`](https://github.com/omnidotdev/signet-app/commit/65beaf439d0fcdcfc0316c87a7911b087965e761) Thanks [@coopbri](https://github.com/coopbri)! - Dropdowns now match the rest of the interface.
+
+- [#107](https://github.com/omnidotdev/signet-app/pull/107) [`60038a1`](https://github.com/omnidotdev/signet-app/commit/60038a17b66fc93faa433302eeb9ebfdeb37f66d) Thanks [@coopbri](https://github.com/coopbri)! - The share image now gets a new URL whenever it changes, so link previews on Threads, X, LinkedIn, and chat apps show the current image instead of a cached one
+
+- [#102](https://github.com/omnidotdev/signet-app/pull/102) [`e7abf7b`](https://github.com/omnidotdev/signet-app/commit/e7abf7bcef43faf5a11b60f56ed43fa0f0bdebe6) Thanks [@coopbri](https://github.com/coopbri)! - Plan limits and features are read correctly whatever form the billing service sends them in.
+
+- [#92](https://github.com/omnidotdev/signet-app/pull/92) [`6fd8ba1`](https://github.com/omnidotdev/signet-app/commit/6fd8ba1d0ef4d28b3f4dbad5de2f0db215b4b895) Thanks [@coopbri](https://github.com/coopbri)! - A failed workspace lookup now logs only the error message instead of the whole error object, by moving to `@omnidotdev/providers` v0.2.0.
+
+- [#89](https://github.com/omnidotdev/signet-app/pull/89) [`60508ca`](https://github.com/omnidotdev/signet-app/commit/60508ca79239fa83615338a86d607be7580b90b0) Thanks [@coopbri](https://github.com/coopbri)! - Fix pages failing to load (HTTP 431) for accounts that belong to many workspaces
+
+- [#96](https://github.com/omnidotdev/signet-app/pull/96) [`1c79c3a`](https://github.com/omnidotdev/signet-app/commit/1c79c3a6740593b226a74cae3bbc5eb7c8a63bc1) Thanks [@coopbri](https://github.com/coopbri)! - Sign-in session data sent to the browser no longer includes the session token
+
+- [#97](https://github.com/omnidotdev/signet-app/pull/97) [`67da162`](https://github.com/omnidotdev/signet-app/commit/67da162e78ac496a67e3c5bf9ab704ddeb238317) Thanks [@coopbri](https://github.com/coopbri)! - Your sign-in token now stays out of reach of scripts running on the page, so the session read from the browser no longer carries it
+
+- [#106](https://github.com/omnidotdev/signet-app/pull/106) [`a3f21f5`](https://github.com/omnidotdev/signet-app/commit/a3f21f563d6b81560b5f298b591d93a5e6c9d67f) Thanks [@coopbri](https://github.com/coopbri)! - A brief network or sign-in service hiccup while your sign-in renews in the background no longer signs you out. The renewal is retried first, and you are only asked to sign in again when your sign-in has really ended
+
+- [#100](https://github.com/omnidotdev/signet-app/pull/100) [`ff64aad`](https://github.com/omnidotdev/signet-app/commit/ff64aad151c0ab3454eb3f66660a648c29e0df87) Thanks [@coopbri](https://github.com/coopbri)! - Opening a signed-in page while signed out, such as a link from a notification email, now signs you in and returns you to that page instead of dropping you on the home page.
+
+- [#104](https://github.com/omnidotdev/signet-app/pull/104) [`8a9250c`](https://github.com/omnidotdev/signet-app/commit/8a9250c23727a9c17cd2f39ee4b42b4255fe5c85) Thanks [@coopbri](https://github.com/coopbri)! - Picking a workspace for a plan on the pricing page now shows its logo, name, Personal badge and handle, and the workspaces page and your profile list each workspace with its logo, name and handle the same way. The signing sidebar scrolls on its own without dragging the page along, and the page behind an open dialog now stays put where you left it instead of jumping to the top.
+
 ## 0.8.1
 
 ### Patch Changes
