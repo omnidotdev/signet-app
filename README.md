@@ -87,26 +87,6 @@ Generate PWA icons:
 bun icons:generate
 ```
 
-#### Audit
-
-Run a comprehensive PWA audit with [Unlighthouse](https://unlighthouse.dev):
-
-```sh
-# first, start the dev server
-bun dev
-
-# in another terminal, run the audit
-bun pwa:audit
-```
-
-This crawls the entire site and runs Google Lighthouse audits on each page, providing a dashboard with:
-
-- Performance scores
-- Accessibility checks
-- Best practices
-- SEO analysis
-- PWA compliance
-
 ## Docker
 
 Build and run with Docker:
