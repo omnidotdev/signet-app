@@ -1,5 +1,11 @@
 # @omnidotdev/signet-app
 
+## 0.9.1
+
+### Patch Changes
+
+- [#112](https://github.com/omnidotdev/signet-app/pull/112) [`a679247`](https://github.com/omnidotdev/signet-app/commit/a6792474d0f902320733b6d880634bc10d9c1592) Thanks [@coopbri](https://github.com/coopbri)! - Restore a sign-in that ended in Omni (signed out and in again elsewhere) instead of showing pages with no workspaces. One tab signs in again and the others follow, so signing in again in several tabs no longer fails. If that does not work, the page offers a "Sign in again" button.
+
 ## 0.9.0
 
 ### Minor Changes
