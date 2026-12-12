@@ -26,7 +26,7 @@
     "prepare": "husky"
   },
   "devDependencies": {
-    "@biomejs/biome": "2.3.12",
+    "@biomejs/biome": "2.6.10",
     "@changesets/changelog-github": "^1.0.1",
     "@changesets/cli": "^3.0.3",
     "@faker-js/faker": "^10.2.0",
@@ -69,7 +69,7 @@
   "dependencies": {
     "@ark-ui/react": "^5.30.0",
     "@icons-pack/react-simple-icons": "^13.8.0",
-    "@omnidotdev/providers": "github:omnidotdev/providers#v0.19.0",
+    "@omnidotdev/providers": "github:omnidotdev/providers#v0.25.3",
     "@omnidotdev/thornberry": "github:omnidotdev/thornberry#v0.9.1",
     "@tailwindcss/vite": "^4.1.18",
     "@tanstack/nitro-v2-vite-plugin": "^1.154.7",
@@ -78,7 +78,7 @@
     "@tanstack/react-router-ssr-query": "^1.157.6",
     "@tanstack/react-start": "^1.157.6",
     "@tanstack/react-table": "^8.21.3",
-    "better-auth": "1.7.7",
+    "better-auth": "1.7.30",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
     "graphql": "^16.12.0",
