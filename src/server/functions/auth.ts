@@ -1,4 +1,5 @@
 import { ensureFreshAccessToken, isInvalidGrant } from "@omnidotdev/providers";
+import { hashIdpSession } from "@omnidotdev/providers/auth";
 import { redirect } from "@tanstack/react-router";
 import { createServerFn } from "@tanstack/react-start";
 import { getRequest, getRequestHeaders } from "@tanstack/react-start/server";
@@ -13,7 +14,7 @@ import {
 } from "@/lib/config/env.config";
 import { resolveOrganizationClaims } from "@/server/organizationClaims";
 
-import type { OrganizationClaim } from "@omnidotdev/providers/auth";
+import type { AuthStatus, OrganizationClaim } from "@omnidotdev/providers/auth";
 
 /**
  * Fetch the current user session.
@@ -141,38 +142,77 @@ export const signOutLocal = createServerFn({ method: "POST" }).handler(
   },
 );
 
+/** The signed-in user's workspaces, and how Gatekeeper judges the sign-in */
+interface SignInState {
+  organizations: OrganizationClaim[];
+  /**
+   * `degraded` without an access token, `ended` once Gatekeeper refuses it
+   * (signed out or replaced elsewhere); unset when signed out
+   */
+  authStatus?: AuthStatus;
+  /** Fingerprint of the Gatekeeper session the sign-in belongs to */
+  idpSessionHash?: string;
+}
+
+/**
+ * Read user organizations from IDP token claims, with the sign-in's status.
+ * No organizations if unauthenticated or no claims are present
+ */
+const readSignIn = async (): Promise<SignInState> => {
+  const headers = getRequestHeaders();
+  const session = await auth.api.getSession({ headers });
+  if (!session) return { organizations: [] };
+
+  try {
+    const tokenResult = await ensureFreshAccessToken({
+      getAccessToken: () =>
+        auth.api.getAccessToken({
+          body: { useAccountCookie: true },
+          headers,
+        }),
+      refreshToken: () =>
+        auth.api.refreshToken({
+          body: { useAccountCookie: true },
+          headers,
+        }),
+    });
+    let authStatus: AuthStatus = tokenResult?.accessToken
+      ? "active"
+      : "degraded";
+
+    if (!tokenResult?.idToken) return { organizations: [], authStatus };
+
+    const claims = decodeJwt(tokenResult.idToken);
+    const organizations = await resolveOrganizationClaims(
+      claims,
+      tokenResult.accessToken,
+      {
+        onRejected: () => {
+          authStatus = "ended";
+        },
+      },
+    );
+    const idpSessionHash =
+      typeof claims.sid === "string" && claims.sid
+        ? await hashIdpSession(claims.sid)
+        : undefined;
+
+    return { organizations, authStatus, idpSessionHash };
+  } catch {
+    return { organizations: [], authStatus: "degraded" };
+  }
+};
+
 /**
  * Get user organizations from IDP token claims.
  * Returns an empty array if unauthenticated or no claims are present.
  */
 export const getUserOrganizations = createServerFn().handler(
-  async (): Promise<OrganizationClaim[]> => {
-    const headers = getRequestHeaders();
-    const session = await auth.api.getSession({ headers });
-    if (!session) return [];
-
-    try {
-      const tokenResult = await ensureFreshAccessToken({
-        getAccessToken: () =>
-          auth.api.getAccessToken({
-            body: { useAccountCookie: true },
-            headers,
-          }),
-        refreshToken: () =>
-          auth.api.refreshToken({
-            body: { useAccountCookie: true },
-            headers,
-          }),
-      });
-
-      if (!tokenResult?.idToken) return [];
-
-      return await resolveOrganizationClaims(
-        decodeJwt(tokenResult.idToken),
-        tokenResult.accessToken,
-      );
-    } catch {
-      return [];
-    }
-  },
+  async (): Promise<OrganizationClaim[]> => (await readSignIn()).organizations,
 );
+
+/**
+ * Get user organizations with how Gatekeeper judges the sign-in, so a signed-in
+ * page can restore a sign-in that ended instead of showing no workspaces
+ */
+export const getSignInState = createServerFn().handler(() => readSignIn());
