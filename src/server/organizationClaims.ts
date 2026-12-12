@@ -21,11 +21,13 @@ const organizationHydrator = createOrganizationHydrator({
  * callers fail closed
  * @param idTokenClaims - Decoded ID token claims
  * @param accessToken - The session's access token, used for userinfo
- * @param opts - `forceRefresh` skips the short hydration cache
+ * @param opts - `forceRefresh` skips the short hydration cache;
+ *   `onRejected` is called when Gatekeeper refuses the access token (the
+ *   sign-in ended)
  */
 export const resolveOrganizationClaims = (
   idTokenClaims: Record<string, unknown>,
   accessToken: string | undefined,
-  opts?: { forceRefresh?: boolean },
+  opts?: { forceRefresh?: boolean; onRejected?: () => void },
 ): Promise<OrganizationClaim[]> =>
   organizationHydrator.resolve(idTokenClaims, accessToken, opts);

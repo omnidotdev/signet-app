@@ -1,10 +1,19 @@
-import { useIdentitySync } from "@omnidotdev/providers/react";
-import { Outlet, createFileRoute, redirect } from "@tanstack/react-router";
+import {
+  SessionRecoveryNotice,
+  useIdentitySync,
+} from "@omnidotdev/providers/react";
+import { buttonVariants } from "@omnidotdev/thornberry/button";
+import {
+  Outlet,
+  createFileRoute,
+  redirect,
+  useRouter,
+} from "@tanstack/react-router";
 
 import { followSignOut, followSwitch } from "@/lib/auth/followIdentity";
 import { WorkspaceProvider } from "@/lib/context";
 import { EventsProvider } from "@/providers/EventsProvider";
-import { getUserOrganizations } from "@/server/functions/auth";
+import { getSignInState } from "@/server/functions/auth";
 
 // Noop provider for client-side (main @omnidotdev/providers entry requires Node.js)
 const eventsProvider = {
@@ -25,9 +34,14 @@ export const Route = createFileRoute("/_auth")({
 
     // Workspaces come from the IDP token claims; every signed-in page
     // (workspace pages, billing, profile) reads them through the provider
-    const organizations = await getUserOrganizations().catch(() => []);
+    const { organizations, authStatus, idpSessionHash } =
+      await getSignInState().catch(() => ({
+        organizations: [],
+        authStatus: undefined,
+        idpSessionHash: undefined,
+      }));
 
-    return { organizations };
+    return { organizations, authStatus, idpSessionHash };
   },
   component: AuthLayout,
 });
@@ -36,16 +50,37 @@ export const Route = createFileRoute("/_auth")({
  * Auth layout.
  */
 function AuthLayout() {
-  const { auth, authBaseUrl, organizations } = Route.useRouteContext();
+  const router = useRouter();
+  const { auth, authBaseUrl, organizations, authStatus, idpSessionHash } =
+    Route.useRouteContext();
 
-  // Stay signed in as the same account as Omni: follow a switch or sign-out
-  // made in another app
-  useIdentitySync({
+  // Stay signed in as the same account as Omni (follow a switch or sign-out
+  // made in another app), and restore a sign-in Omni ended, once across every
+  // tab so tabs never race each other's sign-in
+  const { recovery, signInAgain } = useIdentitySync({
     authBaseUrl,
     subject: auth?.user?.identityProviderId,
+    authStatus,
+    idpSessionHash,
     onSignedOut: followSignOut,
     onSwitched: followSwitch,
+    recheck: () => router.invalidate(),
   });
+
+  // A sign-in that ended shows a short wait while it is restored, or a "Sign
+  // in again" prompt, never empty workspace pages
+  if (recovery !== "idle") {
+    return (
+      <SessionRecoveryNotice
+        recovery={recovery}
+        onSignIn={signInAgain}
+        className="container mx-auto flex flex-col items-center gap-3 px-4 py-24 text-center"
+        titleClassName="text-xl font-semibold"
+        textClassName="text-sm text-muted-foreground"
+        buttonClassName={buttonVariants({ className: "mt-2" })}
+      />
+    );
+  }
 
   return (
     <WorkspaceProvider workspaces={organizations}>
