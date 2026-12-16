@@ -9,59 +9,65 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
-import { Route as SigninRouteImport } from './routes/signin'
-import { Route as PricingRouteImport } from './routes/pricing'
-import { Route as AuthRouteImport } from './routes/_auth'
 import { Route as IndexRouteImport } from './routes/index'
-import { Route as SignTokenRouteImport } from './routes/sign/$token'
-import { Route as AuthProfileRouteImport } from './routes/_auth/profile'
-import { Route as AuthDashboardRouteImport } from './routes/_auth/dashboard'
+import { Route as AuthRouteImport } from './routes/_auth'
+import { Route as PricingRouteImport } from './routes/pricing'
+import { Route as RobotsDottxtRouteImport } from './routes/robots[.]txt'
+import { Route as SigninRouteImport } from './routes/signin'
+import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as AuthAtChar123workspaceSlugChar125RouteImport } from './routes/_auth/@{$workspaceSlug}'
-import { Route as AuthOrganizationsIndexRouteImport } from './routes/_auth/organizations/index'
-import { Route as AuthDocumentsIndexRouteImport } from './routes/_auth/documents/index'
+import { Route as AuthDashboardRouteImport } from './routes/_auth/dashboard'
+import { Route as AuthProfileRouteImport } from './routes/_auth/profile'
+import { Route as SignTokenRouteImport } from './routes/sign/$token'
 import { Route as AuthAtChar123workspaceSlugChar125IndexRouteImport } from './routes/_auth/@{$workspaceSlug}/index'
-import { Route as ApiSignetTemplatesRouteImport } from './routes/api/signet/templates'
-import { Route as ApiSignetSignRouteImport } from './routes/api/signet/sign'
-import { Route as ApiSignetKeysRouteImport } from './routes/api/signet/keys'
-import { Route as ApiSignetDocumentsRouteImport } from './routes/api/signet/documents'
-import { Route as ApiAuthSplatRouteImport } from './routes/api/auth/$'
 import { Route as AuthAtChar123workspaceSlugChar125ResourceSlugRouteImport } from './routes/_auth/@{$workspaceSlug}/$resourceSlug'
-import { Route as AuthDocumentsIdIndexRouteImport } from './routes/_auth/documents/$id/index'
+import { Route as AuthDocumentsIndexRouteImport } from './routes/_auth/documents/index'
+import { Route as AuthOrganizationsIndexRouteImport } from './routes/_auth/organizations/index'
+import { Route as ApiAuthSplatRouteImport } from './routes/api/auth/$'
+import { Route as ApiSignetDocumentsRouteImport } from './routes/api/signet/documents'
+import { Route as ApiSignetKeysRouteImport } from './routes/api/signet/keys'
+import { Route as ApiSignetSignRouteImport } from './routes/api/signet/sign'
+import { Route as ApiSignetTemplatesRouteImport } from './routes/api/signet/templates'
 import { Route as AuthAtChar123workspaceSlugChar125ResourceSlugIndexRouteImport } from './routes/_auth/@{$workspaceSlug}/$resourceSlug/index'
-import { Route as ApiSignetSignTokenRouteImport } from './routes/api/signet/sign/$token'
-import { Route as ApiSignetMeSignatureRouteImport } from './routes/api/signet/me/signature'
-import { Route as ApiSignetKeysIdRouteImport } from './routes/api/signet/keys/$id'
-import { Route as ApiSignetDraftsFromTemplateRouteImport } from './routes/api/signet/drafts/from-template'
-import { Route as ApiSignetDocumentsIdRouteImport } from './routes/api/signet/documents/$id'
-import { Route as AuthDocumentsIdSignRouteImport } from './routes/_auth/documents/$id/sign'
-import { Route as AuthDocumentsIdEditRouteImport } from './routes/_auth/documents/$id/edit'
-import { Route as AuthAtChar123workspaceSlugChar125Char126SettingsRouteImport } from './routes/_auth/@{$workspaceSlug}/~/settings'
-import { Route as AuthAtChar123workspaceSlugChar125Char126MembersRouteImport } from './routes/_auth/@{$workspaceSlug}/~/members'
 import { Route as AuthAtChar123workspaceSlugChar125Char126BillingRouteImport } from './routes/_auth/@{$workspaceSlug}/~/billing'
-import { Route as ApiSignetTemplatesIdBulkSendRouteImport } from './routes/api/signet/templates/$id/bulk-send'
-import { Route as ApiSignetSignTokenDownloadRouteImport } from './routes/api/signet/sign/$token/download'
-import { Route as ApiSignetSignTokenDeclineRouteImport } from './routes/api/signet/sign/$token/decline'
-import { Route as ApiSignetSignTokenCertificateRouteImport } from './routes/api/signet/sign/$token/certificate'
-import { Route as ApiSignetDocumentsIdTemplateRouteImport } from './routes/api/signet/documents/$id/template'
-import { Route as ApiSignetDocumentsIdSignersRouteImport } from './routes/api/signet/documents/$id/signers'
-import { Route as ApiSignetDocumentsIdSignedRouteImport } from './routes/api/signet/documents/$id/signed'
-import { Route as ApiSignetDocumentsIdSignAsMeRouteImport } from './routes/api/signet/documents/$id/sign-as-me'
-import { Route as ApiSignetDocumentsIdSendRouteImport } from './routes/api/signet/documents/$id/send'
-import { Route as ApiSignetDocumentsIdReviseRouteImport } from './routes/api/signet/documents/$id/revise'
-import { Route as ApiSignetDocumentsIdRemindRouteImport } from './routes/api/signet/documents/$id/remind'
-import { Route as ApiSignetDocumentsIdFileRouteImport } from './routes/api/signet/documents/$id/file'
-import { Route as ApiSignetDocumentsIdFieldsRouteImport } from './routes/api/signet/documents/$id/fields'
-import { Route as ApiSignetDocumentsIdEditorRouteImport } from './routes/api/signet/documents/$id/editor'
-import { Route as ApiSignetDocumentsIdCertificateRouteImport } from './routes/api/signet/documents/$id/certificate'
+import { Route as AuthAtChar123workspaceSlugChar125Char126MembersRouteImport } from './routes/_auth/@{$workspaceSlug}/~/members'
+import { Route as AuthAtChar123workspaceSlugChar125Char126SettingsRouteImport } from './routes/_auth/@{$workspaceSlug}/~/settings'
+import { Route as AuthDocumentsIdIndexRouteImport } from './routes/_auth/documents/$id/index'
+import { Route as AuthDocumentsIdEditRouteImport } from './routes/_auth/documents/$id/edit'
+import { Route as AuthDocumentsIdSignRouteImport } from './routes/_auth/documents/$id/sign'
+import { Route as ApiSignetDocumentsIdRouteImport } from './routes/api/signet/documents/$id'
+import { Route as ApiSignetDraftsFromTemplateRouteImport } from './routes/api/signet/drafts/from-template'
+import { Route as ApiSignetKeysIdRouteImport } from './routes/api/signet/keys/$id'
+import { Route as ApiSignetMeSignatureRouteImport } from './routes/api/signet/me/signature'
+import { Route as ApiSignetSignTokenRouteImport } from './routes/api/signet/sign/$token'
 import { Route as AuthAtChar123workspaceSlugChar125ResourceSlugChar126SettingsRouteImport } from './routes/_auth/@{$workspaceSlug}/$resourceSlug/~/settings'
-import { Route as ApiSignetSignTokenOtpVerifyRouteImport } from './routes/api/signet/sign/$token/otp/verify'
-import { Route as ApiSignetSignTokenOtpRequestRouteImport } from './routes/api/signet/sign/$token/otp/request'
-import { Route as ApiSignetDocumentsIdSignersSignerIdRouteImport } from './routes/api/signet/documents/$id/signers/$signerId'
+import { Route as ApiSignetDocumentsIdCertificateRouteImport } from './routes/api/signet/documents/$id/certificate'
+import { Route as ApiSignetDocumentsIdEditorRouteImport } from './routes/api/signet/documents/$id/editor'
+import { Route as ApiSignetDocumentsIdFieldsRouteImport } from './routes/api/signet/documents/$id/fields'
+import { Route as ApiSignetDocumentsIdFileRouteImport } from './routes/api/signet/documents/$id/file'
+import { Route as ApiSignetDocumentsIdRemindRouteImport } from './routes/api/signet/documents/$id/remind'
+import { Route as ApiSignetDocumentsIdReviseRouteImport } from './routes/api/signet/documents/$id/revise'
+import { Route as ApiSignetDocumentsIdSendRouteImport } from './routes/api/signet/documents/$id/send'
+import { Route as ApiSignetDocumentsIdSignAsMeRouteImport } from './routes/api/signet/documents/$id/sign-as-me'
+import { Route as ApiSignetDocumentsIdSignedRouteImport } from './routes/api/signet/documents/$id/signed'
+import { Route as ApiSignetDocumentsIdSignersRouteImport } from './routes/api/signet/documents/$id/signers'
+import { Route as ApiSignetDocumentsIdTemplateRouteImport } from './routes/api/signet/documents/$id/template'
+import { Route as ApiSignetSignTokenCertificateRouteImport } from './routes/api/signet/sign/$token/certificate'
+import { Route as ApiSignetSignTokenDeclineRouteImport } from './routes/api/signet/sign/$token/decline'
+import { Route as ApiSignetSignTokenDownloadRouteImport } from './routes/api/signet/sign/$token/download'
+import { Route as ApiSignetTemplatesIdBulkSendRouteImport } from './routes/api/signet/templates/$id/bulk-send'
 import { Route as ApiSignetDocumentsIdSignAsMeDeclineRouteImport } from './routes/api/signet/documents/$id/sign-as-me/decline'
+import { Route as ApiSignetDocumentsIdSignersSignerIdRouteImport } from './routes/api/signet/documents/$id/signers/$signerId'
+import { Route as ApiSignetSignTokenOtpRequestRouteImport } from './routes/api/signet/sign/$token/otp/request'
+import { Route as ApiSignetSignTokenOtpVerifyRouteImport } from './routes/api/signet/sign/$token/otp/verify'
 
-const SigninRoute = SigninRouteImport.update({
-  id: '/signin',
-  path: '/signin',
+const IndexRoute = IndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AuthRoute = AuthRouteImport.update({
+  id: '/_auth',
   getParentRoute: () => rootRouteImport,
 } as any)
 const PricingRoute = PricingRouteImport.update({
@@ -69,29 +75,20 @@ const PricingRoute = PricingRouteImport.update({
   path: '/pricing',
   getParentRoute: () => rootRouteImport,
 } as any)
-const AuthRoute = AuthRouteImport.update({
-  id: '/_auth',
+const RobotsDottxtRoute = RobotsDottxtRouteImport.update({
+  id: '/robots.txt',
+  path: '/robots.txt',
   getParentRoute: () => rootRouteImport,
 } as any)
-const IndexRoute = IndexRouteImport.update({
-  id: '/',
-  path: '/',
+const SigninRoute = SigninRouteImport.update({
+  id: '/signin',
+  path: '/signin',
   getParentRoute: () => rootRouteImport,
 } as any)
-const SignTokenRoute = SignTokenRouteImport.update({
-  id: '/sign/$token',
-  path: '/sign/$token',
+const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
+  id: '/sitemap.xml',
+  path: '/sitemap.xml',
   getParentRoute: () => rootRouteImport,
-} as any)
-const AuthProfileRoute = AuthProfileRouteImport.update({
-  id: '/profile',
-  path: '/profile',
-  getParentRoute: () => AuthRoute,
-} as any)
-const AuthDashboardRoute = AuthDashboardRouteImport.update({
-  id: '/dashboard',
-  path: '/dashboard',
-  getParentRoute: () => AuthRoute,
 } as any)
 const AuthAtChar123workspaceSlugChar125Route =
   AuthAtChar123workspaceSlugChar125RouteImport.update({
@@ -99,15 +96,20 @@ const AuthAtChar123workspaceSlugChar125Route =
     path: '/@{$workspaceSlug}',
     getParentRoute: () => AuthRoute,
   } as any)
-const AuthOrganizationsIndexRoute = AuthOrganizationsIndexRouteImport.update({
-  id: '/organizations/',
-  path: '/organizations/',
+const AuthDashboardRoute = AuthDashboardRouteImport.update({
+  id: '/dashboard',
+  path: '/dashboard',
   getParentRoute: () => AuthRoute,
 } as any)
-const AuthDocumentsIndexRoute = AuthDocumentsIndexRouteImport.update({
-  id: '/documents/',
-  path: '/documents/',
+const AuthProfileRoute = AuthProfileRouteImport.update({
+  id: '/profile',
+  path: '/profile',
   getParentRoute: () => AuthRoute,
+} as any)
+const SignTokenRoute = SignTokenRouteImport.update({
+  id: '/sign/$token',
+  path: '/sign/$token',
+  getParentRoute: () => rootRouteImport,
 } as any)
 const AuthAtChar123workspaceSlugChar125IndexRoute =
   AuthAtChar123workspaceSlugChar125IndexRouteImport.update({
@@ -115,19 +117,25 @@ const AuthAtChar123workspaceSlugChar125IndexRoute =
     path: '/',
     getParentRoute: () => AuthAtChar123workspaceSlugChar125Route,
   } as any)
-const ApiSignetTemplatesRoute = ApiSignetTemplatesRouteImport.update({
-  id: '/api/signet/templates',
-  path: '/api/signet/templates',
-  getParentRoute: () => rootRouteImport,
+const AuthAtChar123workspaceSlugChar125ResourceSlugRoute =
+  AuthAtChar123workspaceSlugChar125ResourceSlugRouteImport.update({
+    id: '/$resourceSlug',
+    path: '/$resourceSlug',
+    getParentRoute: () => AuthAtChar123workspaceSlugChar125Route,
+  } as any)
+const AuthDocumentsIndexRoute = AuthDocumentsIndexRouteImport.update({
+  id: '/documents/',
+  path: '/documents/',
+  getParentRoute: () => AuthRoute,
 } as any)
-const ApiSignetSignRoute = ApiSignetSignRouteImport.update({
-  id: '/api/signet/sign',
-  path: '/api/signet/sign',
-  getParentRoute: () => rootRouteImport,
+const AuthOrganizationsIndexRoute = AuthOrganizationsIndexRouteImport.update({
+  id: '/organizations/',
+  path: '/organizations/',
+  getParentRoute: () => AuthRoute,
 } as any)
-const ApiSignetKeysRoute = ApiSignetKeysRouteImport.update({
-  id: '/api/signet/keys',
-  path: '/api/signet/keys',
+const ApiAuthSplatRoute = ApiAuthSplatRouteImport.update({
+  id: '/api/auth/$',
+  path: '/api/auth/$',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ApiSignetDocumentsRoute = ApiSignetDocumentsRouteImport.update({
@@ -135,21 +143,20 @@ const ApiSignetDocumentsRoute = ApiSignetDocumentsRouteImport.update({
   path: '/api/signet/documents',
   getParentRoute: () => rootRouteImport,
 } as any)
-const ApiAuthSplatRoute = ApiAuthSplatRouteImport.update({
-  id: '/api/auth/$',
-  path: '/api/auth/$',
+const ApiSignetKeysRoute = ApiSignetKeysRouteImport.update({
+  id: '/api/signet/keys',
+  path: '/api/signet/keys',
   getParentRoute: () => rootRouteImport,
 } as any)
-const AuthAtChar123workspaceSlugChar125ResourceSlugRoute =
-  AuthAtChar123workspaceSlugChar125ResourceSlugRouteImport.update({
-    id: '/$resourceSlug',
-    path: '/$resourceSlug',
-    getParentRoute: () => AuthAtChar123workspaceSlugChar125Route,
-  } as any)
-const AuthDocumentsIdIndexRoute = AuthDocumentsIdIndexRouteImport.update({
-  id: '/documents/$id/',
-  path: '/documents/$id/',
-  getParentRoute: () => AuthRoute,
+const ApiSignetSignRoute = ApiSignetSignRouteImport.update({
+  id: '/api/signet/sign',
+  path: '/api/signet/sign',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiSignetTemplatesRoute = ApiSignetTemplatesRouteImport.update({
+  id: '/api/signet/templates',
+  path: '/api/signet/templates',
+  getParentRoute: () => rootRouteImport,
 } as any)
 const AuthAtChar123workspaceSlugChar125ResourceSlugIndexRoute =
   AuthAtChar123workspaceSlugChar125ResourceSlugIndexRouteImport.update({
@@ -157,46 +164,10 @@ const AuthAtChar123workspaceSlugChar125ResourceSlugIndexRoute =
     path: '/',
     getParentRoute: () => AuthAtChar123workspaceSlugChar125ResourceSlugRoute,
   } as any)
-const ApiSignetSignTokenRoute = ApiSignetSignTokenRouteImport.update({
-  id: '/$token',
-  path: '/$token',
-  getParentRoute: () => ApiSignetSignRoute,
-} as any)
-const ApiSignetMeSignatureRoute = ApiSignetMeSignatureRouteImport.update({
-  id: '/api/signet/me/signature',
-  path: '/api/signet/me/signature',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ApiSignetKeysIdRoute = ApiSignetKeysIdRouteImport.update({
-  id: '/$id',
-  path: '/$id',
-  getParentRoute: () => ApiSignetKeysRoute,
-} as any)
-const ApiSignetDraftsFromTemplateRoute =
-  ApiSignetDraftsFromTemplateRouteImport.update({
-    id: '/api/signet/drafts/from-template',
-    path: '/api/signet/drafts/from-template',
-    getParentRoute: () => rootRouteImport,
-  } as any)
-const ApiSignetDocumentsIdRoute = ApiSignetDocumentsIdRouteImport.update({
-  id: '/$id',
-  path: '/$id',
-  getParentRoute: () => ApiSignetDocumentsRoute,
-} as any)
-const AuthDocumentsIdSignRoute = AuthDocumentsIdSignRouteImport.update({
-  id: '/documents/$id/sign',
-  path: '/documents/$id/sign',
-  getParentRoute: () => AuthRoute,
-} as any)
-const AuthDocumentsIdEditRoute = AuthDocumentsIdEditRouteImport.update({
-  id: '/documents/$id/edit',
-  path: '/documents/$id/edit',
-  getParentRoute: () => AuthRoute,
-} as any)
-const AuthAtChar123workspaceSlugChar125Char126SettingsRoute =
-  AuthAtChar123workspaceSlugChar125Char126SettingsRouteImport.update({
-    id: '/~/settings',
-    path: '/~/settings',
+const AuthAtChar123workspaceSlugChar125Char126BillingRoute =
+  AuthAtChar123workspaceSlugChar125Char126BillingRouteImport.update({
+    id: '/~/billing',
+    path: '/~/billing',
     getParentRoute: () => AuthAtChar123workspaceSlugChar125Route,
   } as any)
 const AuthAtChar123workspaceSlugChar125Char126MembersRoute =
@@ -205,102 +176,53 @@ const AuthAtChar123workspaceSlugChar125Char126MembersRoute =
     path: '/~/members',
     getParentRoute: () => AuthAtChar123workspaceSlugChar125Route,
   } as any)
-const AuthAtChar123workspaceSlugChar125Char126BillingRoute =
-  AuthAtChar123workspaceSlugChar125Char126BillingRouteImport.update({
-    id: '/~/billing',
-    path: '/~/billing',
+const AuthAtChar123workspaceSlugChar125Char126SettingsRoute =
+  AuthAtChar123workspaceSlugChar125Char126SettingsRouteImport.update({
+    id: '/~/settings',
+    path: '/~/settings',
     getParentRoute: () => AuthAtChar123workspaceSlugChar125Route,
   } as any)
-const ApiSignetTemplatesIdBulkSendRoute =
-  ApiSignetTemplatesIdBulkSendRouteImport.update({
-    id: '/$id/bulk-send',
-    path: '/$id/bulk-send',
-    getParentRoute: () => ApiSignetTemplatesRoute,
+const AuthDocumentsIdIndexRoute = AuthDocumentsIdIndexRouteImport.update({
+  id: '/documents/$id/',
+  path: '/documents/$id/',
+  getParentRoute: () => AuthRoute,
+} as any)
+const AuthDocumentsIdEditRoute = AuthDocumentsIdEditRouteImport.update({
+  id: '/documents/$id/edit',
+  path: '/documents/$id/edit',
+  getParentRoute: () => AuthRoute,
+} as any)
+const AuthDocumentsIdSignRoute = AuthDocumentsIdSignRouteImport.update({
+  id: '/documents/$id/sign',
+  path: '/documents/$id/sign',
+  getParentRoute: () => AuthRoute,
+} as any)
+const ApiSignetDocumentsIdRoute = ApiSignetDocumentsIdRouteImport.update({
+  id: '/$id',
+  path: '/$id',
+  getParentRoute: () => ApiSignetDocumentsRoute,
+} as any)
+const ApiSignetDraftsFromTemplateRoute =
+  ApiSignetDraftsFromTemplateRouteImport.update({
+    id: '/api/signet/drafts/from-template',
+    path: '/api/signet/drafts/from-template',
+    getParentRoute: () => rootRouteImport,
   } as any)
-const ApiSignetSignTokenDownloadRoute =
-  ApiSignetSignTokenDownloadRouteImport.update({
-    id: '/download',
-    path: '/download',
-    getParentRoute: () => ApiSignetSignTokenRoute,
-  } as any)
-const ApiSignetSignTokenDeclineRoute =
-  ApiSignetSignTokenDeclineRouteImport.update({
-    id: '/decline',
-    path: '/decline',
-    getParentRoute: () => ApiSignetSignTokenRoute,
-  } as any)
-const ApiSignetSignTokenCertificateRoute =
-  ApiSignetSignTokenCertificateRouteImport.update({
-    id: '/certificate',
-    path: '/certificate',
-    getParentRoute: () => ApiSignetSignTokenRoute,
-  } as any)
-const ApiSignetDocumentsIdTemplateRoute =
-  ApiSignetDocumentsIdTemplateRouteImport.update({
-    id: '/template',
-    path: '/template',
-    getParentRoute: () => ApiSignetDocumentsIdRoute,
-  } as any)
-const ApiSignetDocumentsIdSignersRoute =
-  ApiSignetDocumentsIdSignersRouteImport.update({
-    id: '/signers',
-    path: '/signers',
-    getParentRoute: () => ApiSignetDocumentsIdRoute,
-  } as any)
-const ApiSignetDocumentsIdSignedRoute =
-  ApiSignetDocumentsIdSignedRouteImport.update({
-    id: '/signed',
-    path: '/signed',
-    getParentRoute: () => ApiSignetDocumentsIdRoute,
-  } as any)
-const ApiSignetDocumentsIdSignAsMeRoute =
-  ApiSignetDocumentsIdSignAsMeRouteImport.update({
-    id: '/sign-as-me',
-    path: '/sign-as-me',
-    getParentRoute: () => ApiSignetDocumentsIdRoute,
-  } as any)
-const ApiSignetDocumentsIdSendRoute =
-  ApiSignetDocumentsIdSendRouteImport.update({
-    id: '/send',
-    path: '/send',
-    getParentRoute: () => ApiSignetDocumentsIdRoute,
-  } as any)
-const ApiSignetDocumentsIdReviseRoute =
-  ApiSignetDocumentsIdReviseRouteImport.update({
-    id: '/revise',
-    path: '/revise',
-    getParentRoute: () => ApiSignetDocumentsIdRoute,
-  } as any)
-const ApiSignetDocumentsIdRemindRoute =
-  ApiSignetDocumentsIdRemindRouteImport.update({
-    id: '/remind',
-    path: '/remind',
-    getParentRoute: () => ApiSignetDocumentsIdRoute,
-  } as any)
-const ApiSignetDocumentsIdFileRoute =
-  ApiSignetDocumentsIdFileRouteImport.update({
-    id: '/file',
-    path: '/file',
-    getParentRoute: () => ApiSignetDocumentsIdRoute,
-  } as any)
-const ApiSignetDocumentsIdFieldsRoute =
-  ApiSignetDocumentsIdFieldsRouteImport.update({
-    id: '/fields',
-    path: '/fields',
-    getParentRoute: () => ApiSignetDocumentsIdRoute,
-  } as any)
-const ApiSignetDocumentsIdEditorRoute =
-  ApiSignetDocumentsIdEditorRouteImport.update({
-    id: '/editor',
-    path: '/editor',
-    getParentRoute: () => ApiSignetDocumentsIdRoute,
-  } as any)
-const ApiSignetDocumentsIdCertificateRoute =
-  ApiSignetDocumentsIdCertificateRouteImport.update({
-    id: '/certificate',
-    path: '/certificate',
-    getParentRoute: () => ApiSignetDocumentsIdRoute,
-  } as any)
+const ApiSignetKeysIdRoute = ApiSignetKeysIdRouteImport.update({
+  id: '/$id',
+  path: '/$id',
+  getParentRoute: () => ApiSignetKeysRoute,
+} as any)
+const ApiSignetMeSignatureRoute = ApiSignetMeSignatureRouteImport.update({
+  id: '/api/signet/me/signature',
+  path: '/api/signet/me/signature',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiSignetSignTokenRoute = ApiSignetSignTokenRouteImport.update({
+  id: '/$token',
+  path: '/$token',
+  getParentRoute: () => ApiSignetSignRoute,
+} as any)
 const AuthAtChar123workspaceSlugChar125ResourceSlugChar126SettingsRoute =
   AuthAtChar123workspaceSlugChar125ResourceSlugChar126SettingsRouteImport.update(
     {
@@ -309,23 +231,95 @@ const AuthAtChar123workspaceSlugChar125ResourceSlugChar126SettingsRoute =
       getParentRoute: () => AuthAtChar123workspaceSlugChar125ResourceSlugRoute,
     } as any,
   )
-const ApiSignetSignTokenOtpVerifyRoute =
-  ApiSignetSignTokenOtpVerifyRouteImport.update({
-    id: '/otp/verify',
-    path: '/otp/verify',
+const ApiSignetDocumentsIdCertificateRoute =
+  ApiSignetDocumentsIdCertificateRouteImport.update({
+    id: '/certificate',
+    path: '/certificate',
+    getParentRoute: () => ApiSignetDocumentsIdRoute,
+  } as any)
+const ApiSignetDocumentsIdEditorRoute =
+  ApiSignetDocumentsIdEditorRouteImport.update({
+    id: '/editor',
+    path: '/editor',
+    getParentRoute: () => ApiSignetDocumentsIdRoute,
+  } as any)
+const ApiSignetDocumentsIdFieldsRoute =
+  ApiSignetDocumentsIdFieldsRouteImport.update({
+    id: '/fields',
+    path: '/fields',
+    getParentRoute: () => ApiSignetDocumentsIdRoute,
+  } as any)
+const ApiSignetDocumentsIdFileRoute =
+  ApiSignetDocumentsIdFileRouteImport.update({
+    id: '/file',
+    path: '/file',
+    getParentRoute: () => ApiSignetDocumentsIdRoute,
+  } as any)
+const ApiSignetDocumentsIdRemindRoute =
+  ApiSignetDocumentsIdRemindRouteImport.update({
+    id: '/remind',
+    path: '/remind',
+    getParentRoute: () => ApiSignetDocumentsIdRoute,
+  } as any)
+const ApiSignetDocumentsIdReviseRoute =
+  ApiSignetDocumentsIdReviseRouteImport.update({
+    id: '/revise',
+    path: '/revise',
+    getParentRoute: () => ApiSignetDocumentsIdRoute,
+  } as any)
+const ApiSignetDocumentsIdSendRoute =
+  ApiSignetDocumentsIdSendRouteImport.update({
+    id: '/send',
+    path: '/send',
+    getParentRoute: () => ApiSignetDocumentsIdRoute,
+  } as any)
+const ApiSignetDocumentsIdSignAsMeRoute =
+  ApiSignetDocumentsIdSignAsMeRouteImport.update({
+    id: '/sign-as-me',
+    path: '/sign-as-me',
+    getParentRoute: () => ApiSignetDocumentsIdRoute,
+  } as any)
+const ApiSignetDocumentsIdSignedRoute =
+  ApiSignetDocumentsIdSignedRouteImport.update({
+    id: '/signed',
+    path: '/signed',
+    getParentRoute: () => ApiSignetDocumentsIdRoute,
+  } as any)
+const ApiSignetDocumentsIdSignersRoute =
+  ApiSignetDocumentsIdSignersRouteImport.update({
+    id: '/signers',
+    path: '/signers',
+    getParentRoute: () => ApiSignetDocumentsIdRoute,
+  } as any)
+const ApiSignetDocumentsIdTemplateRoute =
+  ApiSignetDocumentsIdTemplateRouteImport.update({
+    id: '/template',
+    path: '/template',
+    getParentRoute: () => ApiSignetDocumentsIdRoute,
+  } as any)
+const ApiSignetSignTokenCertificateRoute =
+  ApiSignetSignTokenCertificateRouteImport.update({
+    id: '/certificate',
+    path: '/certificate',
     getParentRoute: () => ApiSignetSignTokenRoute,
   } as any)
-const ApiSignetSignTokenOtpRequestRoute =
-  ApiSignetSignTokenOtpRequestRouteImport.update({
-    id: '/otp/request',
-    path: '/otp/request',
+const ApiSignetSignTokenDeclineRoute =
+  ApiSignetSignTokenDeclineRouteImport.update({
+    id: '/decline',
+    path: '/decline',
     getParentRoute: () => ApiSignetSignTokenRoute,
   } as any)
-const ApiSignetDocumentsIdSignersSignerIdRoute =
-  ApiSignetDocumentsIdSignersSignerIdRouteImport.update({
-    id: '/$signerId',
-    path: '/$signerId',
-    getParentRoute: () => ApiSignetDocumentsIdSignersRoute,
+const ApiSignetSignTokenDownloadRoute =
+  ApiSignetSignTokenDownloadRouteImport.update({
+    id: '/download',
+    path: '/download',
+    getParentRoute: () => ApiSignetSignTokenRoute,
+  } as any)
+const ApiSignetTemplatesIdBulkSendRoute =
+  ApiSignetTemplatesIdBulkSendRouteImport.update({
+    id: '/$id/bulk-send',
+    path: '/$id/bulk-send',
+    getParentRoute: () => ApiSignetTemplatesRoute,
   } as any)
 const ApiSignetDocumentsIdSignAsMeDeclineRoute =
   ApiSignetDocumentsIdSignAsMeDeclineRouteImport.update({
@@ -333,11 +327,31 @@ const ApiSignetDocumentsIdSignAsMeDeclineRoute =
     path: '/decline',
     getParentRoute: () => ApiSignetDocumentsIdSignAsMeRoute,
   } as any)
+const ApiSignetDocumentsIdSignersSignerIdRoute =
+  ApiSignetDocumentsIdSignersSignerIdRouteImport.update({
+    id: '/$signerId',
+    path: '/$signerId',
+    getParentRoute: () => ApiSignetDocumentsIdSignersRoute,
+  } as any)
+const ApiSignetSignTokenOtpRequestRoute =
+  ApiSignetSignTokenOtpRequestRouteImport.update({
+    id: '/otp/request',
+    path: '/otp/request',
+    getParentRoute: () => ApiSignetSignTokenRoute,
+  } as any)
+const ApiSignetSignTokenOtpVerifyRoute =
+  ApiSignetSignTokenOtpVerifyRouteImport.update({
+    id: '/otp/verify',
+    path: '/otp/verify',
+    getParentRoute: () => ApiSignetSignTokenRoute,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/pricing': typeof PricingRoute
+  '/robots.txt': typeof RobotsDottxtRoute
   '/signin': typeof SigninRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
   '/@{$workspaceSlug}': typeof AuthAtChar123workspaceSlugChar125RouteWithChildren
   '/dashboard': typeof AuthDashboardRoute
   '/profile': typeof AuthProfileRoute
@@ -387,7 +401,9 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/pricing': typeof PricingRoute
+  '/robots.txt': typeof RobotsDottxtRoute
   '/signin': typeof SigninRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
   '/dashboard': typeof AuthDashboardRoute
   '/profile': typeof AuthProfileRoute
   '/sign/$token': typeof SignTokenRoute
@@ -437,7 +453,9 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/_auth': typeof AuthRouteWithChildren
   '/pricing': typeof PricingRoute
+  '/robots.txt': typeof RobotsDottxtRoute
   '/signin': typeof SigninRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
   '/_auth/@{$workspaceSlug}': typeof AuthAtChar123workspaceSlugChar125RouteWithChildren
   '/_auth/dashboard': typeof AuthDashboardRoute
   '/_auth/profile': typeof AuthProfileRoute
@@ -489,7 +507,9 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/pricing'
+    | '/robots.txt'
     | '/signin'
+    | '/sitemap.xml'
     | '/@{$workspaceSlug}'
     | '/dashboard'
     | '/profile'
@@ -539,7 +559,9 @@ export interface FileRouteTypes {
   to:
     | '/'
     | '/pricing'
+    | '/robots.txt'
     | '/signin'
+    | '/sitemap.xml'
     | '/dashboard'
     | '/profile'
     | '/sign/$token'
@@ -588,7 +610,9 @@ export interface FileRouteTypes {
     | '/'
     | '/_auth'
     | '/pricing'
+    | '/robots.txt'
     | '/signin'
+    | '/sitemap.xml'
     | '/_auth/@{$workspaceSlug}'
     | '/_auth/dashboard'
     | '/_auth/profile'
@@ -640,7 +664,9 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AuthRoute: typeof AuthRouteWithChildren
   PricingRoute: typeof PricingRoute
+  RobotsDottxtRoute: typeof RobotsDottxtRoute
   SigninRoute: typeof SigninRoute
+  SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   SignTokenRoute: typeof SignTokenRoute
   ApiAuthSplatRoute: typeof ApiAuthSplatRoute
   ApiSignetDocumentsRoute: typeof ApiSignetDocumentsRouteWithChildren
@@ -653,18 +679,11 @@ export interface RootRouteChildren {
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
-    '/signin': {
-      id: '/signin'
-      path: '/signin'
-      fullPath: '/signin'
-      preLoaderRoute: typeof SigninRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/pricing': {
-      id: '/pricing'
-      path: '/pricing'
-      fullPath: '/pricing'
-      preLoaderRoute: typeof PricingRouteImport
+    '/': {
+      id: '/'
+      path: '/'
+      fullPath: '/'
+      preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/_auth': {
@@ -674,25 +693,39 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/': {
-      id: '/'
-      path: '/'
-      fullPath: '/'
-      preLoaderRoute: typeof IndexRouteImport
+    '/pricing': {
+      id: '/pricing'
+      path: '/pricing'
+      fullPath: '/pricing'
+      preLoaderRoute: typeof PricingRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/sign/$token': {
-      id: '/sign/$token'
-      path: '/sign/$token'
-      fullPath: '/sign/$token'
-      preLoaderRoute: typeof SignTokenRouteImport
+    '/robots.txt': {
+      id: '/robots.txt'
+      path: '/robots.txt'
+      fullPath: '/robots.txt'
+      preLoaderRoute: typeof RobotsDottxtRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/_auth/profile': {
-      id: '/_auth/profile'
-      path: '/profile'
-      fullPath: '/profile'
-      preLoaderRoute: typeof AuthProfileRouteImport
+    '/signin': {
+      id: '/signin'
+      path: '/signin'
+      fullPath: '/signin'
+      preLoaderRoute: typeof SigninRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/sitemap.xml': {
+      id: '/sitemap.xml'
+      path: '/sitemap.xml'
+      fullPath: '/sitemap.xml'
+      preLoaderRoute: typeof SitemapDotxmlRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/_auth/@{$workspaceSlug}': {
+      id: '/_auth/@{$workspaceSlug}'
+      path: '/@{$workspaceSlug}'
+      fullPath: '/@{$workspaceSlug}'
+      preLoaderRoute: typeof AuthAtChar123workspaceSlugChar125RouteImport
       parentRoute: typeof AuthRoute
     }
     '/_auth/dashboard': {
@@ -702,11 +735,39 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthDashboardRouteImport
       parentRoute: typeof AuthRoute
     }
-    '/_auth/@{$workspaceSlug}': {
-      id: '/_auth/@{$workspaceSlug}'
-      path: '/@{$workspaceSlug}'
-      fullPath: '/@{$workspaceSlug}'
-      preLoaderRoute: typeof AuthAtChar123workspaceSlugChar125RouteImport
+    '/_auth/profile': {
+      id: '/_auth/profile'
+      path: '/profile'
+      fullPath: '/profile'
+      preLoaderRoute: typeof AuthProfileRouteImport
+      parentRoute: typeof AuthRoute
+    }
+    '/sign/$token': {
+      id: '/sign/$token'
+      path: '/sign/$token'
+      fullPath: '/sign/$token'
+      preLoaderRoute: typeof SignTokenRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/_auth/@{$workspaceSlug}/': {
+      id: '/_auth/@{$workspaceSlug}/'
+      path: '/'
+      fullPath: '/@{$workspaceSlug}/'
+      preLoaderRoute: typeof AuthAtChar123workspaceSlugChar125IndexRouteImport
+      parentRoute: typeof AuthAtChar123workspaceSlugChar125Route
+    }
+    '/_auth/@{$workspaceSlug}/$resourceSlug': {
+      id: '/_auth/@{$workspaceSlug}/$resourceSlug'
+      path: '/$resourceSlug'
+      fullPath: '/@{$workspaceSlug}/$resourceSlug'
+      preLoaderRoute: typeof AuthAtChar123workspaceSlugChar125ResourceSlugRouteImport
+      parentRoute: typeof AuthAtChar123workspaceSlugChar125Route
+    }
+    '/_auth/documents/': {
+      id: '/_auth/documents/'
+      path: '/documents'
+      fullPath: '/documents/'
+      preLoaderRoute: typeof AuthDocumentsIndexRouteImport
       parentRoute: typeof AuthRoute
     }
     '/_auth/organizations/': {
@@ -716,39 +777,11 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthOrganizationsIndexRouteImport
       parentRoute: typeof AuthRoute
     }
-    '/_auth/documents/': {
-      id: '/_auth/documents/'
-      path: '/documents'
-      fullPath: '/documents/'
-      preLoaderRoute: typeof AuthDocumentsIndexRouteImport
-      parentRoute: typeof AuthRoute
-    }
-    '/_auth/@{$workspaceSlug}/': {
-      id: '/_auth/@{$workspaceSlug}/'
-      path: '/'
-      fullPath: '/@{$workspaceSlug}/'
-      preLoaderRoute: typeof AuthAtChar123workspaceSlugChar125IndexRouteImport
-      parentRoute: typeof AuthAtChar123workspaceSlugChar125Route
-    }
-    '/api/signet/templates': {
-      id: '/api/signet/templates'
-      path: '/api/signet/templates'
-      fullPath: '/api/signet/templates'
-      preLoaderRoute: typeof ApiSignetTemplatesRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/api/signet/sign': {
-      id: '/api/signet/sign'
-      path: '/api/signet/sign'
-      fullPath: '/api/signet/sign'
-      preLoaderRoute: typeof ApiSignetSignRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/api/signet/keys': {
-      id: '/api/signet/keys'
-      path: '/api/signet/keys'
-      fullPath: '/api/signet/keys'
-      preLoaderRoute: typeof ApiSignetKeysRouteImport
+    '/api/auth/$': {
+      id: '/api/auth/$'
+      path: '/api/auth/$'
+      fullPath: '/api/auth/$'
+      preLoaderRoute: typeof ApiAuthSplatRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/api/signet/documents': {
@@ -758,26 +791,26 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiSignetDocumentsRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/api/auth/$': {
-      id: '/api/auth/$'
-      path: '/api/auth/$'
-      fullPath: '/api/auth/$'
-      preLoaderRoute: typeof ApiAuthSplatRouteImport
+    '/api/signet/keys': {
+      id: '/api/signet/keys'
+      path: '/api/signet/keys'
+      fullPath: '/api/signet/keys'
+      preLoaderRoute: typeof ApiSignetKeysRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/_auth/@{$workspaceSlug}/$resourceSlug': {
-      id: '/_auth/@{$workspaceSlug}/$resourceSlug'
-      path: '/$resourceSlug'
-      fullPath: '/@{$workspaceSlug}/$resourceSlug'
-      preLoaderRoute: typeof AuthAtChar123workspaceSlugChar125ResourceSlugRouteImport
-      parentRoute: typeof AuthAtChar123workspaceSlugChar125Route
+    '/api/signet/sign': {
+      id: '/api/signet/sign'
+      path: '/api/signet/sign'
+      fullPath: '/api/signet/sign'
+      preLoaderRoute: typeof ApiSignetSignRouteImport
+      parentRoute: typeof rootRouteImport
     }
-    '/_auth/documents/$id/': {
-      id: '/_auth/documents/$id/'
-      path: '/documents/$id'
-      fullPath: '/documents/$id/'
-      preLoaderRoute: typeof AuthDocumentsIdIndexRouteImport
-      parentRoute: typeof AuthRoute
+    '/api/signet/templates': {
+      id: '/api/signet/templates'
+      path: '/api/signet/templates'
+      fullPath: '/api/signet/templates'
+      preLoaderRoute: typeof ApiSignetTemplatesRouteImport
+      parentRoute: typeof rootRouteImport
     }
     '/_auth/@{$workspaceSlug}/$resourceSlug/': {
       id: '/_auth/@{$workspaceSlug}/$resourceSlug/'
@@ -786,60 +819,11 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthAtChar123workspaceSlugChar125ResourceSlugIndexRouteImport
       parentRoute: typeof AuthAtChar123workspaceSlugChar125ResourceSlugRoute
     }
-    '/api/signet/sign/$token': {
-      id: '/api/signet/sign/$token'
-      path: '/$token'
-      fullPath: '/api/signet/sign/$token'
-      preLoaderRoute: typeof ApiSignetSignTokenRouteImport
-      parentRoute: typeof ApiSignetSignRoute
-    }
-    '/api/signet/me/signature': {
-      id: '/api/signet/me/signature'
-      path: '/api/signet/me/signature'
-      fullPath: '/api/signet/me/signature'
-      preLoaderRoute: typeof ApiSignetMeSignatureRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/api/signet/keys/$id': {
-      id: '/api/signet/keys/$id'
-      path: '/$id'
-      fullPath: '/api/signet/keys/$id'
-      preLoaderRoute: typeof ApiSignetKeysIdRouteImport
-      parentRoute: typeof ApiSignetKeysRoute
-    }
-    '/api/signet/drafts/from-template': {
-      id: '/api/signet/drafts/from-template'
-      path: '/api/signet/drafts/from-template'
-      fullPath: '/api/signet/drafts/from-template'
-      preLoaderRoute: typeof ApiSignetDraftsFromTemplateRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/api/signet/documents/$id': {
-      id: '/api/signet/documents/$id'
-      path: '/$id'
-      fullPath: '/api/signet/documents/$id'
-      preLoaderRoute: typeof ApiSignetDocumentsIdRouteImport
-      parentRoute: typeof ApiSignetDocumentsRoute
-    }
-    '/_auth/documents/$id/sign': {
-      id: '/_auth/documents/$id/sign'
-      path: '/documents/$id/sign'
-      fullPath: '/documents/$id/sign'
-      preLoaderRoute: typeof AuthDocumentsIdSignRouteImport
-      parentRoute: typeof AuthRoute
-    }
-    '/_auth/documents/$id/edit': {
-      id: '/_auth/documents/$id/edit'
-      path: '/documents/$id/edit'
-      fullPath: '/documents/$id/edit'
-      preLoaderRoute: typeof AuthDocumentsIdEditRouteImport
-      parentRoute: typeof AuthRoute
-    }
-    '/_auth/@{$workspaceSlug}/~/settings': {
-      id: '/_auth/@{$workspaceSlug}/~/settings'
-      path: '/~/settings'
-      fullPath: '/@{$workspaceSlug}/~/settings'
-      preLoaderRoute: typeof AuthAtChar123workspaceSlugChar125Char126SettingsRouteImport
+    '/_auth/@{$workspaceSlug}/~/billing': {
+      id: '/_auth/@{$workspaceSlug}/~/billing'
+      path: '/~/billing'
+      fullPath: '/@{$workspaceSlug}/~/billing'
+      preLoaderRoute: typeof AuthAtChar123workspaceSlugChar125Char126BillingRouteImport
       parentRoute: typeof AuthAtChar123workspaceSlugChar125Route
     }
     '/_auth/@{$workspaceSlug}/~/members': {
@@ -849,102 +833,81 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthAtChar123workspaceSlugChar125Char126MembersRouteImport
       parentRoute: typeof AuthAtChar123workspaceSlugChar125Route
     }
-    '/_auth/@{$workspaceSlug}/~/billing': {
-      id: '/_auth/@{$workspaceSlug}/~/billing'
-      path: '/~/billing'
-      fullPath: '/@{$workspaceSlug}/~/billing'
-      preLoaderRoute: typeof AuthAtChar123workspaceSlugChar125Char126BillingRouteImport
+    '/_auth/@{$workspaceSlug}/~/settings': {
+      id: '/_auth/@{$workspaceSlug}/~/settings'
+      path: '/~/settings'
+      fullPath: '/@{$workspaceSlug}/~/settings'
+      preLoaderRoute: typeof AuthAtChar123workspaceSlugChar125Char126SettingsRouteImport
       parentRoute: typeof AuthAtChar123workspaceSlugChar125Route
     }
-    '/api/signet/templates/$id/bulk-send': {
-      id: '/api/signet/templates/$id/bulk-send'
-      path: '/$id/bulk-send'
-      fullPath: '/api/signet/templates/$id/bulk-send'
-      preLoaderRoute: typeof ApiSignetTemplatesIdBulkSendRouteImport
-      parentRoute: typeof ApiSignetTemplatesRoute
+    '/_auth/documents/$id/': {
+      id: '/_auth/documents/$id/'
+      path: '/documents/$id'
+      fullPath: '/documents/$id/'
+      preLoaderRoute: typeof AuthDocumentsIdIndexRouteImport
+      parentRoute: typeof AuthRoute
     }
-    '/api/signet/sign/$token/download': {
-      id: '/api/signet/sign/$token/download'
-      path: '/download'
-      fullPath: '/api/signet/sign/$token/download'
-      preLoaderRoute: typeof ApiSignetSignTokenDownloadRouteImport
-      parentRoute: typeof ApiSignetSignTokenRoute
+    '/_auth/documents/$id/edit': {
+      id: '/_auth/documents/$id/edit'
+      path: '/documents/$id/edit'
+      fullPath: '/documents/$id/edit'
+      preLoaderRoute: typeof AuthDocumentsIdEditRouteImport
+      parentRoute: typeof AuthRoute
     }
-    '/api/signet/sign/$token/decline': {
-      id: '/api/signet/sign/$token/decline'
-      path: '/decline'
-      fullPath: '/api/signet/sign/$token/decline'
-      preLoaderRoute: typeof ApiSignetSignTokenDeclineRouteImport
-      parentRoute: typeof ApiSignetSignTokenRoute
+    '/_auth/documents/$id/sign': {
+      id: '/_auth/documents/$id/sign'
+      path: '/documents/$id/sign'
+      fullPath: '/documents/$id/sign'
+      preLoaderRoute: typeof AuthDocumentsIdSignRouteImport
+      parentRoute: typeof AuthRoute
     }
-    '/api/signet/sign/$token/certificate': {
-      id: '/api/signet/sign/$token/certificate'
+    '/api/signet/documents/$id': {
+      id: '/api/signet/documents/$id'
+      path: '/$id'
+      fullPath: '/api/signet/documents/$id'
+      preLoaderRoute: typeof ApiSignetDocumentsIdRouteImport
+      parentRoute: typeof ApiSignetDocumentsRoute
+    }
+    '/api/signet/drafts/from-template': {
+      id: '/api/signet/drafts/from-template'
+      path: '/api/signet/drafts/from-template'
+      fullPath: '/api/signet/drafts/from-template'
+      preLoaderRoute: typeof ApiSignetDraftsFromTemplateRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/signet/keys/$id': {
+      id: '/api/signet/keys/$id'
+      path: '/$id'
+      fullPath: '/api/signet/keys/$id'
+      preLoaderRoute: typeof ApiSignetKeysIdRouteImport
+      parentRoute: typeof ApiSignetKeysRoute
+    }
+    '/api/signet/me/signature': {
+      id: '/api/signet/me/signature'
+      path: '/api/signet/me/signature'
+      fullPath: '/api/signet/me/signature'
+      preLoaderRoute: typeof ApiSignetMeSignatureRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/signet/sign/$token': {
+      id: '/api/signet/sign/$token'
+      path: '/$token'
+      fullPath: '/api/signet/sign/$token'
+      preLoaderRoute: typeof ApiSignetSignTokenRouteImport
+      parentRoute: typeof ApiSignetSignRoute
+    }
+    '/_auth/@{$workspaceSlug}/$resourceSlug/~/settings': {
+      id: '/_auth/@{$workspaceSlug}/$resourceSlug/~/settings'
+      path: '/~/settings'
+      fullPath: '/@{$workspaceSlug}/$resourceSlug/~/settings'
+      preLoaderRoute: typeof AuthAtChar123workspaceSlugChar125ResourceSlugChar126SettingsRouteImport
+      parentRoute: typeof AuthAtChar123workspaceSlugChar125ResourceSlugRoute
+    }
+    '/api/signet/documents/$id/certificate': {
+      id: '/api/signet/documents/$id/certificate'
       path: '/certificate'
-      fullPath: '/api/signet/sign/$token/certificate'
-      preLoaderRoute: typeof ApiSignetSignTokenCertificateRouteImport
-      parentRoute: typeof ApiSignetSignTokenRoute
-    }
-    '/api/signet/documents/$id/template': {
-      id: '/api/signet/documents/$id/template'
-      path: '/template'
-      fullPath: '/api/signet/documents/$id/template'
-      preLoaderRoute: typeof ApiSignetDocumentsIdTemplateRouteImport
-      parentRoute: typeof ApiSignetDocumentsIdRoute
-    }
-    '/api/signet/documents/$id/signers': {
-      id: '/api/signet/documents/$id/signers'
-      path: '/signers'
-      fullPath: '/api/signet/documents/$id/signers'
-      preLoaderRoute: typeof ApiSignetDocumentsIdSignersRouteImport
-      parentRoute: typeof ApiSignetDocumentsIdRoute
-    }
-    '/api/signet/documents/$id/signed': {
-      id: '/api/signet/documents/$id/signed'
-      path: '/signed'
-      fullPath: '/api/signet/documents/$id/signed'
-      preLoaderRoute: typeof ApiSignetDocumentsIdSignedRouteImport
-      parentRoute: typeof ApiSignetDocumentsIdRoute
-    }
-    '/api/signet/documents/$id/sign-as-me': {
-      id: '/api/signet/documents/$id/sign-as-me'
-      path: '/sign-as-me'
-      fullPath: '/api/signet/documents/$id/sign-as-me'
-      preLoaderRoute: typeof ApiSignetDocumentsIdSignAsMeRouteImport
-      parentRoute: typeof ApiSignetDocumentsIdRoute
-    }
-    '/api/signet/documents/$id/send': {
-      id: '/api/signet/documents/$id/send'
-      path: '/send'
-      fullPath: '/api/signet/documents/$id/send'
-      preLoaderRoute: typeof ApiSignetDocumentsIdSendRouteImport
-      parentRoute: typeof ApiSignetDocumentsIdRoute
-    }
-    '/api/signet/documents/$id/revise': {
-      id: '/api/signet/documents/$id/revise'
-      path: '/revise'
-      fullPath: '/api/signet/documents/$id/revise'
-      preLoaderRoute: typeof ApiSignetDocumentsIdReviseRouteImport
-      parentRoute: typeof ApiSignetDocumentsIdRoute
-    }
-    '/api/signet/documents/$id/remind': {
-      id: '/api/signet/documents/$id/remind'
-      path: '/remind'
-      fullPath: '/api/signet/documents/$id/remind'
-      preLoaderRoute: typeof ApiSignetDocumentsIdRemindRouteImport
-      parentRoute: typeof ApiSignetDocumentsIdRoute
-    }
-    '/api/signet/documents/$id/file': {
-      id: '/api/signet/documents/$id/file'
-      path: '/file'
-      fullPath: '/api/signet/documents/$id/file'
-      preLoaderRoute: typeof ApiSignetDocumentsIdFileRouteImport
-      parentRoute: typeof ApiSignetDocumentsIdRoute
-    }
-    '/api/signet/documents/$id/fields': {
-      id: '/api/signet/documents/$id/fields'
-      path: '/fields'
-      fullPath: '/api/signet/documents/$id/fields'
-      preLoaderRoute: typeof ApiSignetDocumentsIdFieldsRouteImport
+      fullPath: '/api/signet/documents/$id/certificate'
+      preLoaderRoute: typeof ApiSignetDocumentsIdCertificateRouteImport
       parentRoute: typeof ApiSignetDocumentsIdRoute
     }
     '/api/signet/documents/$id/editor': {
@@ -954,33 +917,103 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiSignetDocumentsIdEditorRouteImport
       parentRoute: typeof ApiSignetDocumentsIdRoute
     }
-    '/api/signet/documents/$id/certificate': {
-      id: '/api/signet/documents/$id/certificate'
-      path: '/certificate'
-      fullPath: '/api/signet/documents/$id/certificate'
-      preLoaderRoute: typeof ApiSignetDocumentsIdCertificateRouteImport
+    '/api/signet/documents/$id/fields': {
+      id: '/api/signet/documents/$id/fields'
+      path: '/fields'
+      fullPath: '/api/signet/documents/$id/fields'
+      preLoaderRoute: typeof ApiSignetDocumentsIdFieldsRouteImport
       parentRoute: typeof ApiSignetDocumentsIdRoute
     }
-    '/_auth/@{$workspaceSlug}/$resourceSlug/~/settings': {
-      id: '/_auth/@{$workspaceSlug}/$resourceSlug/~/settings'
-      path: '/~/settings'
-      fullPath: '/@{$workspaceSlug}/$resourceSlug/~/settings'
-      preLoaderRoute: typeof AuthAtChar123workspaceSlugChar125ResourceSlugChar126SettingsRouteImport
-      parentRoute: typeof AuthAtChar123workspaceSlugChar125ResourceSlugRoute
+    '/api/signet/documents/$id/file': {
+      id: '/api/signet/documents/$id/file'
+      path: '/file'
+      fullPath: '/api/signet/documents/$id/file'
+      preLoaderRoute: typeof ApiSignetDocumentsIdFileRouteImport
+      parentRoute: typeof ApiSignetDocumentsIdRoute
     }
-    '/api/signet/sign/$token/otp/verify': {
-      id: '/api/signet/sign/$token/otp/verify'
-      path: '/otp/verify'
-      fullPath: '/api/signet/sign/$token/otp/verify'
-      preLoaderRoute: typeof ApiSignetSignTokenOtpVerifyRouteImport
+    '/api/signet/documents/$id/remind': {
+      id: '/api/signet/documents/$id/remind'
+      path: '/remind'
+      fullPath: '/api/signet/documents/$id/remind'
+      preLoaderRoute: typeof ApiSignetDocumentsIdRemindRouteImport
+      parentRoute: typeof ApiSignetDocumentsIdRoute
+    }
+    '/api/signet/documents/$id/revise': {
+      id: '/api/signet/documents/$id/revise'
+      path: '/revise'
+      fullPath: '/api/signet/documents/$id/revise'
+      preLoaderRoute: typeof ApiSignetDocumentsIdReviseRouteImport
+      parentRoute: typeof ApiSignetDocumentsIdRoute
+    }
+    '/api/signet/documents/$id/send': {
+      id: '/api/signet/documents/$id/send'
+      path: '/send'
+      fullPath: '/api/signet/documents/$id/send'
+      preLoaderRoute: typeof ApiSignetDocumentsIdSendRouteImport
+      parentRoute: typeof ApiSignetDocumentsIdRoute
+    }
+    '/api/signet/documents/$id/sign-as-me': {
+      id: '/api/signet/documents/$id/sign-as-me'
+      path: '/sign-as-me'
+      fullPath: '/api/signet/documents/$id/sign-as-me'
+      preLoaderRoute: typeof ApiSignetDocumentsIdSignAsMeRouteImport
+      parentRoute: typeof ApiSignetDocumentsIdRoute
+    }
+    '/api/signet/documents/$id/signed': {
+      id: '/api/signet/documents/$id/signed'
+      path: '/signed'
+      fullPath: '/api/signet/documents/$id/signed'
+      preLoaderRoute: typeof ApiSignetDocumentsIdSignedRouteImport
+      parentRoute: typeof ApiSignetDocumentsIdRoute
+    }
+    '/api/signet/documents/$id/signers': {
+      id: '/api/signet/documents/$id/signers'
+      path: '/signers'
+      fullPath: '/api/signet/documents/$id/signers'
+      preLoaderRoute: typeof ApiSignetDocumentsIdSignersRouteImport
+      parentRoute: typeof ApiSignetDocumentsIdRoute
+    }
+    '/api/signet/documents/$id/template': {
+      id: '/api/signet/documents/$id/template'
+      path: '/template'
+      fullPath: '/api/signet/documents/$id/template'
+      preLoaderRoute: typeof ApiSignetDocumentsIdTemplateRouteImport
+      parentRoute: typeof ApiSignetDocumentsIdRoute
+    }
+    '/api/signet/sign/$token/certificate': {
+      id: '/api/signet/sign/$token/certificate'
+      path: '/certificate'
+      fullPath: '/api/signet/sign/$token/certificate'
+      preLoaderRoute: typeof ApiSignetSignTokenCertificateRouteImport
       parentRoute: typeof ApiSignetSignTokenRoute
     }
-    '/api/signet/sign/$token/otp/request': {
-      id: '/api/signet/sign/$token/otp/request'
-      path: '/otp/request'
-      fullPath: '/api/signet/sign/$token/otp/request'
-      preLoaderRoute: typeof ApiSignetSignTokenOtpRequestRouteImport
+    '/api/signet/sign/$token/decline': {
+      id: '/api/signet/sign/$token/decline'
+      path: '/decline'
+      fullPath: '/api/signet/sign/$token/decline'
+      preLoaderRoute: typeof ApiSignetSignTokenDeclineRouteImport
       parentRoute: typeof ApiSignetSignTokenRoute
+    }
+    '/api/signet/sign/$token/download': {
+      id: '/api/signet/sign/$token/download'
+      path: '/download'
+      fullPath: '/api/signet/sign/$token/download'
+      preLoaderRoute: typeof ApiSignetSignTokenDownloadRouteImport
+      parentRoute: typeof ApiSignetSignTokenRoute
+    }
+    '/api/signet/templates/$id/bulk-send': {
+      id: '/api/signet/templates/$id/bulk-send'
+      path: '/$id/bulk-send'
+      fullPath: '/api/signet/templates/$id/bulk-send'
+      preLoaderRoute: typeof ApiSignetTemplatesIdBulkSendRouteImport
+      parentRoute: typeof ApiSignetTemplatesRoute
+    }
+    '/api/signet/documents/$id/sign-as-me/decline': {
+      id: '/api/signet/documents/$id/sign-as-me/decline'
+      path: '/decline'
+      fullPath: '/api/signet/documents/$id/sign-as-me/decline'
+      preLoaderRoute: typeof ApiSignetDocumentsIdSignAsMeDeclineRouteImport
+      parentRoute: typeof ApiSignetDocumentsIdSignAsMeRoute
     }
     '/api/signet/documents/$id/signers/$signerId': {
       id: '/api/signet/documents/$id/signers/$signerId'
@@ -989,12 +1022,19 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiSignetDocumentsIdSignersSignerIdRouteImport
       parentRoute: typeof ApiSignetDocumentsIdSignersRoute
     }
-    '/api/signet/documents/$id/sign-as-me/decline': {
-      id: '/api/signet/documents/$id/sign-as-me/decline'
-      path: '/decline'
-      fullPath: '/api/signet/documents/$id/sign-as-me/decline'
-      preLoaderRoute: typeof ApiSignetDocumentsIdSignAsMeDeclineRouteImport
-      parentRoute: typeof ApiSignetDocumentsIdSignAsMeRoute
+    '/api/signet/sign/$token/otp/request': {
+      id: '/api/signet/sign/$token/otp/request'
+      path: '/otp/request'
+      fullPath: '/api/signet/sign/$token/otp/request'
+      preLoaderRoute: typeof ApiSignetSignTokenOtpRequestRouteImport
+      parentRoute: typeof ApiSignetSignTokenRoute
+    }
+    '/api/signet/sign/$token/otp/verify': {
+      id: '/api/signet/sign/$token/otp/verify'
+      path: '/otp/verify'
+      fullPath: '/api/signet/sign/$token/otp/verify'
+      preLoaderRoute: typeof ApiSignetSignTokenOtpVerifyRouteImport
+      parentRoute: typeof ApiSignetSignTokenRoute
     }
   }
 }
@@ -1201,7 +1241,9 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AuthRoute: AuthRouteWithChildren,
   PricingRoute: PricingRoute,
+  RobotsDottxtRoute: RobotsDottxtRoute,
   SigninRoute: SigninRoute,
+  SitemapDotxmlRoute: SitemapDotxmlRoute,
   SignTokenRoute: SignTokenRoute,
   ApiAuthSplatRoute: ApiAuthSplatRoute,
   ApiSignetDocumentsRoute: ApiSignetDocumentsRouteWithChildren,
