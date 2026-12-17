@@ -1,5 +1,17 @@
 # @omnidotdev/signet-app
 
+## 0.9.2
+
+### Patch Changes
+
+- [#114](https://github.com/omnidotdev/signet-app/pull/114) [`65f8b39`](https://github.com/omnidotdev/signet-app/commit/65f8b39ef5eefa01aee95cbac583d9bdd10a4a73) Thanks [@coopbri](https://github.com/coopbri)! - Signing in to Signet works again. After the last update, signing in could bring you back to the same page still signed out; Signet now picks up your sign-in as before.
+
+- [#119](https://github.com/omnidotdev/signet-app/pull/119) [`f9f7fc8`](https://github.com/omnidotdev/signet-app/commit/f9f7fc801883c06812b6317d3fee33eb2c334661) Thanks [@coopbri](https://github.com/coopbri)! - The app now serves its own robots.txt and sitemap.xml, so search engines find its public pages at their current address. The structured data in each page's head is now escaped safely.
+
+- [#120](https://github.com/omnidotdev/signet-app/pull/120) [`0f7d561`](https://github.com/omnidotdev/signet-app/commit/0f7d56126e49655eb217e7bf1da2580e2d2463cf) Thanks [@coopbri](https://github.com/coopbri)! - Stay signed in when you sign in to another Omni app.
+
+- [#118](https://github.com/omnidotdev/signet-app/pull/118) [`7895afe`](https://github.com/omnidotdev/signet-app/commit/7895afedb1f045927456590e8c9e7f203c9d95b9) Thanks [@coopbri](https://github.com/coopbri)! - Updates TanStack Start to fix a cross-site scripting issue.
+
 ## 0.9.1
 
 ### Patch Changes
