@@ -1,8 +1,12 @@
 import { describe, expect, test } from "bun:test";
 
 import {
+  countOutstanding,
+  eitherOrHint,
+  eitherOrIncomplete,
   guidePlacement,
   guideTargetField,
+  isEitherOrMember,
   isFieldIncomplete,
   isTourField,
 } from "./fieldCompletion";
@@ -124,5 +128,92 @@ describe("guidePlacement", () => {
       show: true,
       dir: "down",
     });
+  });
+});
+
+describe("either/or text groups", () => {
+  const ssn = { id: "ssn", type: "text", required: true, groupId: "tin" };
+  const ein = { id: "ein", type: "text", required: true, groupId: "tin" };
+  const name = { id: "name", type: "text", required: true };
+  const fields = [ssn, ein, name];
+  const byValues =
+    (values: Record<string, string>) => (f: { id: string; type: string }) =>
+      isFieldIncomplete(f, {
+        textValue: values[f.id] ?? "",
+        hasSignature: false,
+      });
+
+  test("only required text fields and checkboxes with a group are either/or", () => {
+    expect(isEitherOrMember(ssn)).toBe(true);
+    expect(isEitherOrMember(name)).toBe(false);
+    expect(
+      isEitherOrMember({
+        type: "checkbox",
+        required: true,
+        groupId: "w9-3a",
+      }),
+    ).toBe(true);
+    expect(isEitherOrMember({ type: "radio", groupId: "tin" })).toBe(false);
+    expect(
+      isEitherOrMember({
+        type: "text",
+        required: false,
+        groupId: "tin",
+      }),
+    ).toBe(false);
+  });
+
+  test("an empty group leaves every member incomplete", () => {
+    const incomplete = eitherOrIncomplete(fields, byValues({}));
+    expect(incomplete(ssn)).toBe(true);
+    expect(incomplete(ein)).toBe(true);
+  });
+
+  test("filling any one member satisfies the whole group", () => {
+    const incomplete = eitherOrIncomplete(
+      fields,
+      byValues({ ein: "12-3456789" }),
+    );
+    expect(incomplete(ssn)).toBe(false);
+    expect(incomplete(ein)).toBe(false);
+    expect(incomplete(name)).toBe(true);
+  });
+
+  test("an unfilled group counts as one outstanding item", () => {
+    const incomplete = eitherOrIncomplete(fields, byValues({}));
+    expect(countOutstanding(fields, incomplete)).toBe(2);
+    const filled = eitherOrIncomplete(
+      fields,
+      byValues({ ssn: "1", name: "A" }),
+    );
+    expect(countOutstanding(fields, filled)).toBe(0);
+  });
+});
+
+describe("either/or checkbox groups", () => {
+  const llc = { id: "llc", type: "checkbox", required: true, groupId: "w9-3a" };
+  const corp = {
+    id: "corp",
+    type: "checkbox",
+    required: true,
+    groupId: "w9-3a",
+  };
+  const fields = [llc, corp];
+
+  test("ticking any one checkbox satisfies the group", () => {
+    const values: Record<string, string> = { corp: "true" };
+    const incomplete = eitherOrIncomplete(fields, (f) =>
+      isFieldIncomplete(f, {
+        textValue: values[f.id] ?? "",
+        hasSignature: false,
+      }),
+    );
+    expect(incomplete(llc)).toBe(false);
+    expect(countOutstanding(fields, incomplete)).toBe(0);
+  });
+
+  test("each kind of group asks in its own words", () => {
+    expect(eitherOrHint(llc)).toBe("Choose one");
+    expect(eitherOrHint({ type: "text" })).toBe("Fill one of these");
   });
 });

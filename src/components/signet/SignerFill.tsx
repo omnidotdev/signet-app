@@ -31,13 +31,18 @@ import {
 } from "@/components/ui/dialog";
 import { formatDate } from "@/lib/signet/dateFormat";
 import {
+  countOutstanding,
+  eitherOrHint,
+  eitherOrIncomplete,
   guidePlacement,
   guideTargetField,
+  isEitherOrMember,
   isFieldIncomplete,
   isTourField,
 } from "@/lib/signet/fieldCompletion";
 import { DEFAULT_INK } from "@/lib/signet/ink";
 import { formatExpiry } from "@/lib/signet/sendOptions";
+import { invalidSensitiveFields } from "@/lib/signet/sensitiveFormat";
 import {
   SIGNATURE_FONT_OPTIONS,
   markFontSizeCqh,
@@ -52,7 +57,10 @@ import {
   usePdfBytes,
   usePdfDocument,
 } from "./PdfPages";
+import SensitiveDownload from "./SensitiveDownload";
+import SignerTextField from "./SignerTextField";
 
+import type { SensitiveFormat } from "@/lib/signet/sensitiveFormat";
 import type { SignatureFont } from "@/lib/signet/signatureFonts";
 
 interface Field {
@@ -68,6 +76,10 @@ interface Field {
   options?: string[] | null;
   required?: boolean;
   groupId?: string | null;
+  /** a text field whose value is encrypted, shown masked, and never emailed */
+  sensitive?: boolean;
+  /** the tax ID shape a sensitive text field enforces */
+  format?: SensitiveFormat | null;
   /** date style for a date field: iso | us | eu | long */
   dateFormat?: string | null;
   /** ink for this field's mark, as #rrggbb; null uses the default */
@@ -94,6 +106,8 @@ interface FillData {
   expiresAt?: string | null;
   pdfBase64: string;
   fields: Field[];
+  /** the document has sensitive fields, so its signed copy needs a code */
+  sensitive?: boolean;
 }
 
 const SIG_STORAGE_KEY = "signet.sig";
@@ -185,6 +199,8 @@ const SignerFill = ({
   const [declined, setDeclined] = useState(false);
   const [submitError, setSubmitError] = useState<string | null>(null);
   const [highlightId, setHighlightId] = useState<string | null>(null);
+  // sensitive fields whose value does not match their format, flagged inline
+  const [invalidIds, setInvalidIds] = useState<string[]>([]);
 
   const uploadRef = useRef<HTMLInputElement>(null);
   const padRef = useRef<HTMLCanvasElement>(null);
@@ -445,16 +461,20 @@ const SignerFill = ({
     [data],
   );
 
-  const isIncomplete = useCallback(
-    (f: Field) =>
-      isFieldIncomplete(f, {
-        textValue: textValues[f.id] ?? "",
-        hasSignature: Boolean(typedName.trim() || activeImage),
-      }),
-    [textValues, typedName, activeImage],
+  // required text fields or checkboxes sharing a group are either/or: filling
+  // any one of them completes the rest
+  const isIncomplete = useMemo(
+    () =>
+      eitherOrIncomplete(data?.fields ?? [], (f: Field) =>
+        isFieldIncomplete(f, {
+          textValue: textValues[f.id] ?? "",
+          hasSignature: Boolean(typedName.trim() || activeImage),
+        }),
+      ),
+    [data, textValues, typedName, activeImage],
   );
 
-  const incompleteCount = tourFields.filter(isIncomplete).length;
+  const incompleteCount = countOutstanding(tourFields, isIncomplete);
 
   // the next field that still needs the signer's input, in reading order; the
   // guide points here and retires once everything is filled
@@ -549,6 +569,17 @@ const SignerFill = ({
     };
   }, [guideTarget, pages.length]);
 
+  // flag sensitive fields whose value does not match their format, and take
+  // the signer to the first one
+  const flagInvalid = (ids: string[]) => {
+    setInvalidIds(ids);
+    setSubmitError(
+      "Check the highlighted tax ID. It is not a valid SSN or EIN.",
+    );
+    const first = data?.fields.find((f) => ids.includes(f.id));
+    if (first) focusField(first);
+  };
+
   const finish = async () => {
     const name = typedName.trim();
     if (!agreed) {
@@ -567,6 +598,12 @@ const SignerFill = ({
       focusField(nextField);
       return;
     }
+    // a tax ID must match its format before it is sent
+    const invalid = invalidSensitiveFields(data?.fields ?? [], textValues);
+    if (invalid.length > 0) {
+      flagInvalid(invalid);
+      return;
+    }
     setSubmitting(true);
     setSubmitError(null);
     try {
@@ -583,7 +620,15 @@ const SignerFill = ({
         }),
       });
       if (!res.ok) {
-        const err = (await res.json().catch(() => ({}))) as { error?: string };
+        const err = (await res.json().catch(() => ({}))) as {
+          error?: string;
+          fields?: string[];
+        };
+        if (err.error === "invalid_format") {
+          flagInvalid(err.fields ?? []);
+          setSubmitting(false);
+          return;
+        }
         if (err.error === "missing_required") {
           setSubmitError("Please complete all required fields before signing.");
           setSubmitting(false);
@@ -795,11 +840,18 @@ const SignerFill = ({
             </a>
           ) : !(completedAll || data.documentCompleted) ? null : (
             <>
-              <a href={`${base}/download`}>
-                <Button className="gap-2">
-                  <Download className="size-4" /> Download signed PDF
-                </Button>
-              </a>
+              {data.sensitive ? (
+                <SensitiveDownload
+                  base={base}
+                  documentName={data.documentName}
+                />
+              ) : (
+                <a href={`${base}/download`}>
+                  <Button className="gap-2">
+                    <Download className="size-4" /> Download signed PDF
+                  </Button>
+                </a>
+              )}
               <a href={`${base}/certificate`}>
                 <Button variant="outline" className="gap-2">
                   <FileCheck className="size-4" /> Certificate of completion
@@ -1083,14 +1135,26 @@ const SignerFill = ({
                         highlight={highlightId === f.id}
                         color={data.signerColor || "#be6221"}
                         textValue={textValues[f.id] ?? ""}
-                        onText={(v) =>
+                        invalid={invalidIds.includes(f.id)}
+                        fillOneHint={isEitherOrMember(f) && isIncomplete(f)}
+                        onText={(v) => {
+                          if (invalidIds.includes(f.id))
+                            setInvalidIds((ids) =>
+                              ids.filter((id) => id !== f.id),
+                            );
                           setTextValues((prev) => {
-                            // selecting a radio clears its group siblings
-                            if (f.type === "radio" && f.groupId) {
+                            // selecting a radio clears its group siblings, and
+                            // so does ticking a "choose one" checkbox
+                            const isExclusive =
+                              f.type === "radio" ||
+                              (f.type === "checkbox" &&
+                                isEitherOrMember(f) &&
+                                v === "true");
+                            if (isExclusive && f.groupId) {
                               const next = { ...prev };
                               for (const other of data.fields) {
                                 if (
-                                  other.type === "radio" &&
+                                  other.type === f.type &&
                                   other.groupId === f.groupId
                                 ) {
                                   next[other.id] = "";
@@ -1100,8 +1164,8 @@ const SignerFill = ({
                               return next;
                             }
                             return { ...prev, [f.id]: v };
-                          })
-                        }
+                          });
+                        }}
                         onAdoptClick={focusAdopt}
                       />
                     ))}
@@ -1132,11 +1196,13 @@ const SignerFill = ({
           ) : (
             <ArrowDown className="size-4" />
           )}
-          {incompleteCount > 1
-            ? `Next field (${incompleteCount} left)`
-            : incompleteCount === 1
-              ? "Go to next field"
-              : "Go to your signature"}
+          {isEitherOrMember(guideTarget) && isIncomplete(guideTarget)
+            ? `${eitherOrHint(guideTarget)}${incompleteCount > 1 ? ` (${incompleteCount} left)` : ""}`
+            : incompleteCount > 1
+              ? `Next field (${incompleteCount} left)`
+              : incompleteCount === 1
+                ? "Go to next field"
+                : "Go to your signature"}
         </button>
       )}
 
@@ -1196,6 +1262,8 @@ const FieldOverlay = ({
   highlight,
   color,
   textValue,
+  invalid = false,
+  fillOneHint = false,
   onText,
   onAdoptClick,
 }: {
@@ -1211,6 +1279,10 @@ const FieldOverlay = ({
   /** this signer's color, used to tint their fields */
   color: string;
   textValue: string;
+  /** a sensitive value that does not match its format */
+  invalid?: boolean;
+  /** one of an unfilled either/or group: the signer fills any one of them */
+  fillOneHint?: boolean;
   onText: (v: string) => void;
   onAdoptClick: () => void;
 }) => {
@@ -1239,6 +1311,8 @@ const FieldOverlay = ({
         type="button"
         data-fid={field.id}
         aria-pressed={checked}
+        aria-label={fillOneHint ? eitherOrHint(field) : undefined}
+        title={fillOneHint ? eitherOrHint(field) : undefined}
         onClick={() => onText(checked ? "" : "true")}
         style={{
           ...base,
@@ -1332,23 +1406,15 @@ const FieldOverlay = ({
 
   if (field.type === "text") {
     return (
-      <div
-        style={{ ...style, containerType: "size" }}
-        className={`overflow-hidden rounded border-2 ${ring}`}
-      >
-        <input
-          data-fid={field.id}
-          value={textValue}
-          onChange={(e) => onText(e.target.value)}
-          placeholder="Text"
-          style={{
-            color: field.color || DEFAULT_INK,
-            // sized to the box like the stamp, so a short box never clips
-            fontSize: `${textFontSizeCqh(field.height)}cqh`,
-          }}
-          className="size-full border-0 bg-transparent px-1 py-0 leading-none"
-        />
-      </div>
+      <SignerTextField
+        field={field}
+        style={style}
+        ring={ring}
+        value={textValue}
+        invalid={invalid}
+        fillOneHint={fillOneHint}
+        onText={onText}
+      />
     );
   }
 

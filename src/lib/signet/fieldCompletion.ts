@@ -3,6 +3,8 @@ export interface FillableField {
   type: string;
   required?: boolean;
   options?: string[] | null;
+  /** radio buttons sharing it are one choice; required text fields are either/or */
+  groupId?: string | null;
 }
 
 /**
@@ -75,4 +77,62 @@ export const guidePlacement = (
 ): { show: boolean; dir: "up" | "down" } => {
   const inView = rect.top >= viewport.top && rect.bottom <= viewport.bottom;
   return { show: !inView, dir: rect.bottom <= viewport.top ? "up" : "down" };
+};
+
+/**
+ * Whether a field is one of an either/or set: a required text field or
+ * checkbox with a group. Required fields of those types that share a group are
+ * satisfied when any one of them is filled or ticked (a W-9 payee gives an SSN
+ * or an EIN, and ticks one tax classification).
+ */
+export const isEitherOrMember = (
+  field: Pick<FillableField, "type" | "required" | "groupId">,
+): boolean =>
+  (field.type === "text" || field.type === "checkbox") &&
+  field.required !== false &&
+  Boolean(field.groupId);
+
+/** The prompt an unfilled either/or group shows its signer */
+export const eitherOrHint = (field: Pick<FillableField, "type">): string =>
+  field.type === "checkbox" ? "Choose one" : "Fill one of these";
+
+/**
+ * Wrap a per-field completeness check so an either/or group counts as complete
+ * once any member is filled. Other fields keep their own check.
+ */
+export const eitherOrIncomplete = <T extends FillableField>(
+  fields: T[],
+  isIncomplete: (field: T) => boolean,
+): ((field: T) => boolean) => {
+  const filledGroups = new Set(
+    fields
+      .filter((f) => isEitherOrMember(f) && !isIncomplete(f))
+      .map((f) => f.groupId),
+  );
+  return (field) => {
+    if (isEitherOrMember(field) && filledGroups.has(field.groupId))
+      return false;
+    return isIncomplete(field);
+  };
+};
+
+/**
+ * How many things the signer still has to do: each incomplete field counts
+ * once, except an unfilled either/or group, which counts once for the group.
+ */
+export const countOutstanding = <T extends FillableField>(
+  fields: T[],
+  isIncomplete: (field: T) => boolean,
+): number => {
+  const seenGroups = new Set<string>();
+  let count = 0;
+  for (const field of fields) {
+    if (!isIncomplete(field)) continue;
+    if (isEitherOrMember(field) && field.groupId) {
+      if (seenGroups.has(field.groupId)) continue;
+      seenGroups.add(field.groupId);
+    }
+    count++;
+  }
+  return count;
 };

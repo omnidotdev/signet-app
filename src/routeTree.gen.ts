@@ -58,6 +58,7 @@ import { Route as ApiSignetSignTokenDownloadRouteImport } from './routes/api/sig
 import { Route as ApiSignetTemplatesIdBulkSendRouteImport } from './routes/api/signet/templates/$id/bulk-send'
 import { Route as ApiSignetDocumentsIdSignAsMeDeclineRouteImport } from './routes/api/signet/documents/$id/sign-as-me/decline'
 import { Route as ApiSignetDocumentsIdSignersSignerIdRouteImport } from './routes/api/signet/documents/$id/signers/$signerId'
+import { Route as ApiSignetSignTokenDownloadCodeRouteImport } from './routes/api/signet/sign/$token/download/code'
 import { Route as ApiSignetSignTokenOtpRequestRouteImport } from './routes/api/signet/sign/$token/otp/request'
 import { Route as ApiSignetSignTokenOtpVerifyRouteImport } from './routes/api/signet/sign/$token/otp/verify'
 
@@ -333,6 +334,12 @@ const ApiSignetDocumentsIdSignersSignerIdRoute =
     path: '/$signerId',
     getParentRoute: () => ApiSignetDocumentsIdSignersRoute,
   } as any)
+const ApiSignetSignTokenDownloadCodeRoute =
+  ApiSignetSignTokenDownloadCodeRouteImport.update({
+    id: '/code',
+    path: '/code',
+    getParentRoute: () => ApiSignetSignTokenDownloadRoute,
+  } as any)
 const ApiSignetSignTokenOtpRequestRoute =
   ApiSignetSignTokenOtpRequestRouteImport.update({
     id: '/otp/request',
@@ -391,10 +398,11 @@ export interface FileRoutesByFullPath {
   '/api/signet/documents/$id/template': typeof ApiSignetDocumentsIdTemplateRoute
   '/api/signet/sign/$token/certificate': typeof ApiSignetSignTokenCertificateRoute
   '/api/signet/sign/$token/decline': typeof ApiSignetSignTokenDeclineRoute
-  '/api/signet/sign/$token/download': typeof ApiSignetSignTokenDownloadRoute
+  '/api/signet/sign/$token/download': typeof ApiSignetSignTokenDownloadRouteWithChildren
   '/api/signet/templates/$id/bulk-send': typeof ApiSignetTemplatesIdBulkSendRoute
   '/api/signet/documents/$id/sign-as-me/decline': typeof ApiSignetDocumentsIdSignAsMeDeclineRoute
   '/api/signet/documents/$id/signers/$signerId': typeof ApiSignetDocumentsIdSignersSignerIdRoute
+  '/api/signet/sign/$token/download/code': typeof ApiSignetSignTokenDownloadCodeRoute
   '/api/signet/sign/$token/otp/request': typeof ApiSignetSignTokenOtpRequestRoute
   '/api/signet/sign/$token/otp/verify': typeof ApiSignetSignTokenOtpVerifyRoute
 }
@@ -441,10 +449,11 @@ export interface FileRoutesByTo {
   '/api/signet/documents/$id/template': typeof ApiSignetDocumentsIdTemplateRoute
   '/api/signet/sign/$token/certificate': typeof ApiSignetSignTokenCertificateRoute
   '/api/signet/sign/$token/decline': typeof ApiSignetSignTokenDeclineRoute
-  '/api/signet/sign/$token/download': typeof ApiSignetSignTokenDownloadRoute
+  '/api/signet/sign/$token/download': typeof ApiSignetSignTokenDownloadRouteWithChildren
   '/api/signet/templates/$id/bulk-send': typeof ApiSignetTemplatesIdBulkSendRoute
   '/api/signet/documents/$id/sign-as-me/decline': typeof ApiSignetDocumentsIdSignAsMeDeclineRoute
   '/api/signet/documents/$id/signers/$signerId': typeof ApiSignetDocumentsIdSignersSignerIdRoute
+  '/api/signet/sign/$token/download/code': typeof ApiSignetSignTokenDownloadCodeRoute
   '/api/signet/sign/$token/otp/request': typeof ApiSignetSignTokenOtpRequestRoute
   '/api/signet/sign/$token/otp/verify': typeof ApiSignetSignTokenOtpVerifyRoute
 }
@@ -495,10 +504,11 @@ export interface FileRoutesById {
   '/api/signet/documents/$id/template': typeof ApiSignetDocumentsIdTemplateRoute
   '/api/signet/sign/$token/certificate': typeof ApiSignetSignTokenCertificateRoute
   '/api/signet/sign/$token/decline': typeof ApiSignetSignTokenDeclineRoute
-  '/api/signet/sign/$token/download': typeof ApiSignetSignTokenDownloadRoute
+  '/api/signet/sign/$token/download': typeof ApiSignetSignTokenDownloadRouteWithChildren
   '/api/signet/templates/$id/bulk-send': typeof ApiSignetTemplatesIdBulkSendRoute
   '/api/signet/documents/$id/sign-as-me/decline': typeof ApiSignetDocumentsIdSignAsMeDeclineRoute
   '/api/signet/documents/$id/signers/$signerId': typeof ApiSignetDocumentsIdSignersSignerIdRoute
+  '/api/signet/sign/$token/download/code': typeof ApiSignetSignTokenDownloadCodeRoute
   '/api/signet/sign/$token/otp/request': typeof ApiSignetSignTokenOtpRequestRoute
   '/api/signet/sign/$token/otp/verify': typeof ApiSignetSignTokenOtpVerifyRoute
 }
@@ -553,6 +563,7 @@ export interface FileRouteTypes {
     | '/api/signet/templates/$id/bulk-send'
     | '/api/signet/documents/$id/sign-as-me/decline'
     | '/api/signet/documents/$id/signers/$signerId'
+    | '/api/signet/sign/$token/download/code'
     | '/api/signet/sign/$token/otp/request'
     | '/api/signet/sign/$token/otp/verify'
   fileRoutesByTo: FileRoutesByTo
@@ -603,6 +614,7 @@ export interface FileRouteTypes {
     | '/api/signet/templates/$id/bulk-send'
     | '/api/signet/documents/$id/sign-as-me/decline'
     | '/api/signet/documents/$id/signers/$signerId'
+    | '/api/signet/sign/$token/download/code'
     | '/api/signet/sign/$token/otp/request'
     | '/api/signet/sign/$token/otp/verify'
   id:
@@ -656,6 +668,7 @@ export interface FileRouteTypes {
     | '/api/signet/templates/$id/bulk-send'
     | '/api/signet/documents/$id/sign-as-me/decline'
     | '/api/signet/documents/$id/signers/$signerId'
+    | '/api/signet/sign/$token/download/code'
     | '/api/signet/sign/$token/otp/request'
     | '/api/signet/sign/$token/otp/verify'
   fileRoutesById: FileRoutesById
@@ -1022,6 +1035,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiSignetDocumentsIdSignersSignerIdRouteImport
       parentRoute: typeof ApiSignetDocumentsIdSignersRoute
     }
+    '/api/signet/sign/$token/download/code': {
+      id: '/api/signet/sign/$token/download/code'
+      path: '/code'
+      fullPath: '/api/signet/sign/$token/download/code'
+      preLoaderRoute: typeof ApiSignetSignTokenDownloadCodeRouteImport
+      parentRoute: typeof ApiSignetSignTokenDownloadRoute
+    }
     '/api/signet/sign/$token/otp/request': {
       id: '/api/signet/sign/$token/otp/request'
       path: '/otp/request'
@@ -1195,10 +1215,24 @@ const ApiSignetKeysRouteWithChildren = ApiSignetKeysRoute._addFileChildren(
   ApiSignetKeysRouteChildren,
 )
 
+interface ApiSignetSignTokenDownloadRouteChildren {
+  ApiSignetSignTokenDownloadCodeRoute: typeof ApiSignetSignTokenDownloadCodeRoute
+}
+
+const ApiSignetSignTokenDownloadRouteChildren: ApiSignetSignTokenDownloadRouteChildren =
+  {
+    ApiSignetSignTokenDownloadCodeRoute: ApiSignetSignTokenDownloadCodeRoute,
+  }
+
+const ApiSignetSignTokenDownloadRouteWithChildren =
+  ApiSignetSignTokenDownloadRoute._addFileChildren(
+    ApiSignetSignTokenDownloadRouteChildren,
+  )
+
 interface ApiSignetSignTokenRouteChildren {
   ApiSignetSignTokenCertificateRoute: typeof ApiSignetSignTokenCertificateRoute
   ApiSignetSignTokenDeclineRoute: typeof ApiSignetSignTokenDeclineRoute
-  ApiSignetSignTokenDownloadRoute: typeof ApiSignetSignTokenDownloadRoute
+  ApiSignetSignTokenDownloadRoute: typeof ApiSignetSignTokenDownloadRouteWithChildren
   ApiSignetSignTokenOtpRequestRoute: typeof ApiSignetSignTokenOtpRequestRoute
   ApiSignetSignTokenOtpVerifyRoute: typeof ApiSignetSignTokenOtpVerifyRoute
 }
@@ -1206,7 +1240,7 @@ interface ApiSignetSignTokenRouteChildren {
 const ApiSignetSignTokenRouteChildren: ApiSignetSignTokenRouteChildren = {
   ApiSignetSignTokenCertificateRoute: ApiSignetSignTokenCertificateRoute,
   ApiSignetSignTokenDeclineRoute: ApiSignetSignTokenDeclineRoute,
-  ApiSignetSignTokenDownloadRoute: ApiSignetSignTokenDownloadRoute,
+  ApiSignetSignTokenDownloadRoute: ApiSignetSignTokenDownloadRouteWithChildren,
   ApiSignetSignTokenOtpRequestRoute: ApiSignetSignTokenOtpRequestRoute,
   ApiSignetSignTokenOtpVerifyRoute: ApiSignetSignTokenOtpVerifyRoute,
 }
@@ -1258,10 +1292,13 @@ export const routeTree = rootRouteImport
   ._addFileTypes<FileRouteTypes>()
 
 import type { getRouter } from './router.tsx'
+
 import type { createStart } from '@tanstack/react-start'
+
 declare module '@tanstack/react-start' {
   interface Register {
     ssr: true
+
     router: Awaited<ReturnType<typeof getRouter>>
   }
 }
