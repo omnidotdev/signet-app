@@ -6,6 +6,7 @@ import {
   ChevronDown,
   CircleDot,
   Loader2,
+  Lock,
   PenLine,
   Pencil,
   Plus,
@@ -18,6 +19,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { toast } from "sonner";
 
 import ConfirmDialog from "@/components/signet/ConfirmDialog";
+import TextFieldOptions from "@/components/signet/TextFieldOptions";
 import {
   DialogBackdrop,
   DialogContent,
@@ -32,6 +34,7 @@ import {
   EXPIRY_OPTIONS,
   MESSAGE_MAX_LENGTH,
 } from "@/lib/signet/sendOptions";
+import { sensitiveFormatLabel } from "@/lib/signet/sensitiveFormat";
 import {
   PdfPageSurface,
   ViewerControls,
@@ -40,6 +43,7 @@ import {
   usePdfDocument,
 } from "./PdfPages";
 
+import type { SensitiveFormat } from "@/lib/signet/sensitiveFormat";
 import type { PdfPageInfo } from "./PdfPages";
 
 type FieldType =
@@ -65,8 +69,15 @@ interface EditorField {
   options?: string[] | null;
   /** whether the signer must fill this field before submitting */
   required?: boolean;
-  /** links mutually-exclusive radio buttons into one group */
+  /**
+   * links mutually-exclusive radio buttons into one group; required text
+   * fields sharing one are either/or (the signer fills one)
+   */
   groupId?: string | null;
+  /** a text field whose value is encrypted, shown masked, and never emailed */
+  sensitive?: boolean;
+  /** the tax ID shape a sensitive text field enforces */
+  format?: SensitiveFormat | null;
   /** date style for a date field: iso | us | eu | long */
   dateFormat?: string | null;
   /** ink for this field's stamped mark, as #rrggbb; null uses the default */
@@ -414,6 +425,10 @@ const FieldEditor = ({ token }: { token: string }) => {
           : f,
       ),
     );
+  const setSelectedText = (patch: Partial<EditorField>) =>
+    setFields((prev) =>
+      prev.map((f) => (f.key === selected ? { ...f, ...patch } : f)),
+    );
   const setSelectedColor = (color: string | null) =>
     setFields((prev) =>
       prev.map((f) => (f.key === selected ? { ...f, color } : f)),
@@ -585,6 +600,12 @@ const FieldEditor = ({ token }: { token: string }) => {
                 />
               </label>
             </>
+          )}
+          {selectedField?.type === "text" && (
+            <TextFieldOptions
+              field={selectedField}
+              onChange={setSelectedText}
+            />
           )}
           {selectedField?.type === "date" && (
             <label className="flex items-center gap-2 text-sm">
@@ -980,6 +1001,13 @@ const FieldBox = ({
           style={{ color }}
         >
           <CircleDot className="size-3" /> {field.options?.[0] ?? "Option"}
+        </span>
+      ) : field.type === "text" && field.sensitive ? (
+        <span
+          className="pointer-events-none flex select-none items-center gap-1 font-semibold text-[0.6rem] uppercase tracking-wide"
+          style={{ color }}
+        >
+          <Lock className="size-3" /> {sensitiveFormatLabel(field.format)}
         </span>
       ) : (
         <span

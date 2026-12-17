@@ -20,6 +20,8 @@ interface TemplateSummary {
   fieldCount: number;
   /** signer role labels in signing order; one signer is needed per role */
   roles?: string[];
+  /** a template Signet provides (such as the W-9), shared by every account */
+  builtIn?: boolean;
 }
 
 /** Templates saved before roles existed have a single role */
@@ -50,7 +52,12 @@ const TemplatesSection = () => {
     queryFn: async (): Promise<TemplateSummary[]> => {
       const res = await fetch("/api/signet/templates");
       if (!res.ok) throw new Error("templates_unavailable");
-      return (await res.json()) as TemplateSummary[];
+      const templates = (await res.json()) as TemplateSummary[];
+      // built-in templates lead, each group keeping the API's order
+      return [
+        ...templates.filter((t) => t.builtIn),
+        ...templates.filter((t) => !t.builtIn),
+      ];
     },
   });
 
@@ -117,15 +124,24 @@ const TemplatesSection = () => {
           >
             <LayoutTemplate className="size-5 shrink-0 text-muted-foreground" />
             <div className="min-w-0 flex-1">
-              <p className="truncate font-medium text-sm">{t.name}</p>
+              <p className="flex min-w-0 items-center gap-2 font-medium text-sm">
+                <span className="truncate">{t.name}</span>
+                {t.builtIn && (
+                  <span className="shrink-0 rounded-full bg-muted px-2 py-0.5 font-medium text-muted-foreground text-xs">
+                    Built-in
+                  </span>
+                )}
+              </p>
               <p className="mt-0.5 text-muted-foreground text-xs">
                 {t.fieldCount} field{t.fieldCount === 1 ? "" : "s"}
                 {rolesOf(t).length > 1 && ` · ${rolesOf(t).length} signers`}
               </p>
             </div>
-            <Button variant="ghost" size="sm" onClick={() => setBulk(t)}>
-              <Send className="size-4" /> Bulk send
-            </Button>
+            {!t.builtIn && (
+              <Button variant="ghost" size="sm" onClick={() => setBulk(t)}>
+                <Send className="size-4" /> Bulk send
+              </Button>
+            )}
             <Button
               variant="outline"
               size="sm"

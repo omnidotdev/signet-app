@@ -17,12 +17,16 @@ describe("eventLabel", () => {
       "signer.added",
       "signer.removed",
       "signer.corrected",
+      "field.revealed",
+      "document.downloaded",
     ]) {
       const label = eventLabel(type);
       expect(label).not.toContain(".");
       expect(label[0]).toBe(label[0]?.toUpperCase());
     }
     expect(eventLabel("document.signed")).toBe("Signed");
+    expect(eventLabel("field.revealed")).toBe("Sensitive field revealed");
+    expect(eventLabel("document.downloaded")).toBe("Signed copy downloaded");
   });
 
   it("capitalizes an event it has no label for", () => {
