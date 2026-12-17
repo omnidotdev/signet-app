@@ -1,5 +1,11 @@
+import { createLowercaseRedirect } from "@omnidotdev/providers/seo";
 import { useQuery } from "@tanstack/react-query";
-import { Link, Outlet, createFileRoute } from "@tanstack/react-router";
+import {
+  Link,
+  Outlet,
+  createFileRoute,
+  redirect,
+} from "@tanstack/react-router";
 import { useEffect } from "react";
 
 import { NotFoundState, notFoundActionClassName } from "@/components/layout";
@@ -12,9 +18,14 @@ import { getOrganizationBySlug } from "@/server/functions/organizations";
 
 import type { Workspace } from "@/lib/context";
 
+// `/@Acme` moves to `/@acme` for good: handles are stored lowercase. Only the
+// handle segment changes, resource slugs and everything after keep their case
+const toLowercase = createLowercaseRedirect({ redirect });
+
 export const Route = createFileRoute("/_auth/@{$workspaceSlug}")({
-  beforeLoad: async ({ params }) => {
-    return { workspaceSlug: params.workspaceSlug };
+  beforeLoad: async (ctx) => {
+    toLowercase(ctx);
+    return { workspaceSlug: ctx.params.workspaceSlug };
   },
   component: WorkspaceLayout,
 });
