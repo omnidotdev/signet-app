@@ -23,6 +23,7 @@ import { toast } from "sonner";
 import ConfirmDialog from "@/components/signet/ConfirmDialog";
 import NewVersionAction from "@/components/signet/NewVersionAction";
 import PdfViewer from "@/components/signet/PdfViewer";
+import SensitiveFieldsSection from "@/components/signet/SensitiveFieldsSection";
 import {
   DialogBackdrop,
   DialogContent,
@@ -34,6 +35,8 @@ import { eventLabel } from "@/lib/signet/eventLabel";
 import { formatExpiry } from "@/lib/signet/sendOptions";
 import { canCorrectSigner } from "@/lib/signet/signerCorrection";
 import createMetaTags from "@/lib/util/createMetaTags";
+
+import type { SensitiveFieldSummary } from "@/components/signet/SensitiveFieldsSection";
 
 export const Route = createFileRoute("/_auth/documents/$id/")({
   head: () => ({ meta: createMetaTags({ title: "Document" }) }),
@@ -52,6 +55,8 @@ interface HistoryEvent {
   type: string;
   timestamp: string;
   signer: string | null;
+  /** the workspace member behind an owner-side event (a reveal or download) */
+  by?: string | null;
 }
 interface DocumentDetail {
   id: string;
@@ -70,6 +75,9 @@ interface DocumentDetail {
   message?: string | null;
   signers: DetailSigner[];
   history: HistoryEvent[];
+  /** the document has sensitive fields: values are encrypted and downloads recorded */
+  sensitive?: boolean;
+  sensitiveFields?: SensitiveFieldSummary[];
   provenanceValid: boolean;
   trustedTimestamp: { genTime: string | null; tsa: string } | null;
 }
@@ -394,6 +402,12 @@ function DocumentDetailPage() {
               hasNewerVersion={Boolean(data.nextVersionId)}
             />
           </div>
+          {data.sensitive && (
+            <p className="mt-2 text-muted-foreground text-xs">
+              This document holds sensitive information. Each download is
+              recorded in its history.
+            </p>
+          )}
 
           {/* Document preview: the signed PDF once sealed, else the original */}
           <h2 className="mt-10 font-medium text-lg">
@@ -495,6 +509,13 @@ function DocumentDetailPage() {
             })}
           </ul>
 
+          {data.sensitiveFields && data.sensitiveFields.length > 0 && (
+            <SensitiveFieldsSection
+              documentId={data.id}
+              fields={data.sensitiveFields}
+            />
+          )}
+
           {/* History */}
           <h2 className="mt-10 font-medium text-lg">History</h2>
           <ol className="mt-3 space-y-3">
@@ -508,10 +529,10 @@ function DocumentDetailPage() {
                 <div className="min-w-0">
                   <p className="font-medium text-sm">
                     {eventLabel(e.type)}
-                    {e.signer ? (
+                    {(e.signer ?? e.by) ? (
                       <span className="text-muted-foreground">
                         {" "}
-                        · {e.signer}
+                        · {e.signer ?? e.by}
                       </span>
                     ) : null}
                   </p>

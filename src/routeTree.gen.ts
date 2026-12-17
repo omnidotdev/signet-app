@@ -61,6 +61,7 @@ import { Route as ApiSignetDocumentsIdSignersSignerIdRouteImport } from './route
 import { Route as ApiSignetSignTokenDownloadCodeRouteImport } from './routes/api/signet/sign/$token/download/code'
 import { Route as ApiSignetSignTokenOtpRequestRouteImport } from './routes/api/signet/sign/$token/otp/request'
 import { Route as ApiSignetSignTokenOtpVerifyRouteImport } from './routes/api/signet/sign/$token/otp/verify'
+import { Route as ApiSignetDocumentsIdFieldsFieldIdRevealRouteImport } from './routes/api/signet/documents/$id/fields/$fieldId/reveal'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -352,6 +353,12 @@ const ApiSignetSignTokenOtpVerifyRoute =
     path: '/otp/verify',
     getParentRoute: () => ApiSignetSignTokenRoute,
   } as any)
+const ApiSignetDocumentsIdFieldsFieldIdRevealRoute =
+  ApiSignetDocumentsIdFieldsFieldIdRevealRouteImport.update({
+    id: '/$fieldId/reveal',
+    path: '/$fieldId/reveal',
+    getParentRoute: () => ApiSignetDocumentsIdFieldsRoute,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -387,7 +394,7 @@ export interface FileRoutesByFullPath {
   '/@{$workspaceSlug}/$resourceSlug/~/settings': typeof AuthAtChar123workspaceSlugChar125ResourceSlugChar126SettingsRoute
   '/api/signet/documents/$id/certificate': typeof ApiSignetDocumentsIdCertificateRoute
   '/api/signet/documents/$id/editor': typeof ApiSignetDocumentsIdEditorRoute
-  '/api/signet/documents/$id/fields': typeof ApiSignetDocumentsIdFieldsRoute
+  '/api/signet/documents/$id/fields': typeof ApiSignetDocumentsIdFieldsRouteWithChildren
   '/api/signet/documents/$id/file': typeof ApiSignetDocumentsIdFileRoute
   '/api/signet/documents/$id/remind': typeof ApiSignetDocumentsIdRemindRoute
   '/api/signet/documents/$id/revise': typeof ApiSignetDocumentsIdReviseRoute
@@ -405,6 +412,7 @@ export interface FileRoutesByFullPath {
   '/api/signet/sign/$token/download/code': typeof ApiSignetSignTokenDownloadCodeRoute
   '/api/signet/sign/$token/otp/request': typeof ApiSignetSignTokenOtpRequestRoute
   '/api/signet/sign/$token/otp/verify': typeof ApiSignetSignTokenOtpVerifyRoute
+  '/api/signet/documents/$id/fields/$fieldId/reveal': typeof ApiSignetDocumentsIdFieldsFieldIdRevealRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -438,7 +446,7 @@ export interface FileRoutesByTo {
   '/@{$workspaceSlug}/$resourceSlug/~/settings': typeof AuthAtChar123workspaceSlugChar125ResourceSlugChar126SettingsRoute
   '/api/signet/documents/$id/certificate': typeof ApiSignetDocumentsIdCertificateRoute
   '/api/signet/documents/$id/editor': typeof ApiSignetDocumentsIdEditorRoute
-  '/api/signet/documents/$id/fields': typeof ApiSignetDocumentsIdFieldsRoute
+  '/api/signet/documents/$id/fields': typeof ApiSignetDocumentsIdFieldsRouteWithChildren
   '/api/signet/documents/$id/file': typeof ApiSignetDocumentsIdFileRoute
   '/api/signet/documents/$id/remind': typeof ApiSignetDocumentsIdRemindRoute
   '/api/signet/documents/$id/revise': typeof ApiSignetDocumentsIdReviseRoute
@@ -456,6 +464,7 @@ export interface FileRoutesByTo {
   '/api/signet/sign/$token/download/code': typeof ApiSignetSignTokenDownloadCodeRoute
   '/api/signet/sign/$token/otp/request': typeof ApiSignetSignTokenOtpRequestRoute
   '/api/signet/sign/$token/otp/verify': typeof ApiSignetSignTokenOtpVerifyRoute
+  '/api/signet/documents/$id/fields/$fieldId/reveal': typeof ApiSignetDocumentsIdFieldsFieldIdRevealRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -493,7 +502,7 @@ export interface FileRoutesById {
   '/_auth/@{$workspaceSlug}/$resourceSlug/~/settings': typeof AuthAtChar123workspaceSlugChar125ResourceSlugChar126SettingsRoute
   '/api/signet/documents/$id/certificate': typeof ApiSignetDocumentsIdCertificateRoute
   '/api/signet/documents/$id/editor': typeof ApiSignetDocumentsIdEditorRoute
-  '/api/signet/documents/$id/fields': typeof ApiSignetDocumentsIdFieldsRoute
+  '/api/signet/documents/$id/fields': typeof ApiSignetDocumentsIdFieldsRouteWithChildren
   '/api/signet/documents/$id/file': typeof ApiSignetDocumentsIdFileRoute
   '/api/signet/documents/$id/remind': typeof ApiSignetDocumentsIdRemindRoute
   '/api/signet/documents/$id/revise': typeof ApiSignetDocumentsIdReviseRoute
@@ -511,6 +520,7 @@ export interface FileRoutesById {
   '/api/signet/sign/$token/download/code': typeof ApiSignetSignTokenDownloadCodeRoute
   '/api/signet/sign/$token/otp/request': typeof ApiSignetSignTokenOtpRequestRoute
   '/api/signet/sign/$token/otp/verify': typeof ApiSignetSignTokenOtpVerifyRoute
+  '/api/signet/documents/$id/fields/$fieldId/reveal': typeof ApiSignetDocumentsIdFieldsFieldIdRevealRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -566,6 +576,7 @@ export interface FileRouteTypes {
     | '/api/signet/sign/$token/download/code'
     | '/api/signet/sign/$token/otp/request'
     | '/api/signet/sign/$token/otp/verify'
+    | '/api/signet/documents/$id/fields/$fieldId/reveal'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -617,6 +628,7 @@ export interface FileRouteTypes {
     | '/api/signet/sign/$token/download/code'
     | '/api/signet/sign/$token/otp/request'
     | '/api/signet/sign/$token/otp/verify'
+    | '/api/signet/documents/$id/fields/$fieldId/reveal'
   id:
     | '__root__'
     | '/'
@@ -671,6 +683,7 @@ export interface FileRouteTypes {
     | '/api/signet/sign/$token/download/code'
     | '/api/signet/sign/$token/otp/request'
     | '/api/signet/sign/$token/otp/verify'
+    | '/api/signet/documents/$id/fields/$fieldId/reveal'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -1056,6 +1069,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiSignetSignTokenOtpVerifyRouteImport
       parentRoute: typeof ApiSignetSignTokenRoute
     }
+    '/api/signet/documents/$id/fields/$fieldId/reveal': {
+      id: '/api/signet/documents/$id/fields/$fieldId/reveal'
+      path: '/$fieldId/reveal'
+      fullPath: '/api/signet/documents/$id/fields/$fieldId/reveal'
+      preLoaderRoute: typeof ApiSignetDocumentsIdFieldsFieldIdRevealRouteImport
+      parentRoute: typeof ApiSignetDocumentsIdFieldsRoute
+    }
   }
 }
 
@@ -1129,6 +1149,21 @@ const AuthRouteChildren: AuthRouteChildren = {
 
 const AuthRouteWithChildren = AuthRoute._addFileChildren(AuthRouteChildren)
 
+interface ApiSignetDocumentsIdFieldsRouteChildren {
+  ApiSignetDocumentsIdFieldsFieldIdRevealRoute: typeof ApiSignetDocumentsIdFieldsFieldIdRevealRoute
+}
+
+const ApiSignetDocumentsIdFieldsRouteChildren: ApiSignetDocumentsIdFieldsRouteChildren =
+  {
+    ApiSignetDocumentsIdFieldsFieldIdRevealRoute:
+      ApiSignetDocumentsIdFieldsFieldIdRevealRoute,
+  }
+
+const ApiSignetDocumentsIdFieldsRouteWithChildren =
+  ApiSignetDocumentsIdFieldsRoute._addFileChildren(
+    ApiSignetDocumentsIdFieldsRouteChildren,
+  )
+
 interface ApiSignetDocumentsIdSignAsMeRouteChildren {
   ApiSignetDocumentsIdSignAsMeDeclineRoute: typeof ApiSignetDocumentsIdSignAsMeDeclineRoute
 }
@@ -1162,7 +1197,7 @@ const ApiSignetDocumentsIdSignersRouteWithChildren =
 interface ApiSignetDocumentsIdRouteChildren {
   ApiSignetDocumentsIdCertificateRoute: typeof ApiSignetDocumentsIdCertificateRoute
   ApiSignetDocumentsIdEditorRoute: typeof ApiSignetDocumentsIdEditorRoute
-  ApiSignetDocumentsIdFieldsRoute: typeof ApiSignetDocumentsIdFieldsRoute
+  ApiSignetDocumentsIdFieldsRoute: typeof ApiSignetDocumentsIdFieldsRouteWithChildren
   ApiSignetDocumentsIdFileRoute: typeof ApiSignetDocumentsIdFileRoute
   ApiSignetDocumentsIdRemindRoute: typeof ApiSignetDocumentsIdRemindRoute
   ApiSignetDocumentsIdReviseRoute: typeof ApiSignetDocumentsIdReviseRoute
@@ -1176,7 +1211,7 @@ interface ApiSignetDocumentsIdRouteChildren {
 const ApiSignetDocumentsIdRouteChildren: ApiSignetDocumentsIdRouteChildren = {
   ApiSignetDocumentsIdCertificateRoute: ApiSignetDocumentsIdCertificateRoute,
   ApiSignetDocumentsIdEditorRoute: ApiSignetDocumentsIdEditorRoute,
-  ApiSignetDocumentsIdFieldsRoute: ApiSignetDocumentsIdFieldsRoute,
+  ApiSignetDocumentsIdFieldsRoute: ApiSignetDocumentsIdFieldsRouteWithChildren,
   ApiSignetDocumentsIdFileRoute: ApiSignetDocumentsIdFileRoute,
   ApiSignetDocumentsIdRemindRoute: ApiSignetDocumentsIdRemindRoute,
   ApiSignetDocumentsIdReviseRoute: ApiSignetDocumentsIdReviseRoute,
