@@ -16,8 +16,9 @@ const createOrganizationSchema = z.object({
   slug: z.string().optional(),
 });
 
+// workspace handles are stored lowercase
 const getOrganizationBySlugSchema = z.object({
-  slug: z.string().min(1),
+  slug: z.string().min(1).toLowerCase(),
 });
 
 /**
