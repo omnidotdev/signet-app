@@ -1,5 +1,15 @@
 # @omnidotdev/signet-app
 
+## 0.10.0
+
+### Minor Changes
+
+- [#121](https://github.com/omnidotdev/signet-app/pull/121) [`8063a9a`](https://github.com/omnidotdev/signet-app/commit/8063a9a9bd74522a49a5b5b73e787254a4669e3e) Thanks [@coopbri](https://github.com/coopbri)! - Mark a text field as sensitive, for a tax ID like an SSN or EIN: its value is encrypted, shown masked, and never emailed. Signet also includes a built-in W-9 template.
+
+### Patch Changes
+
+- [#123](https://github.com/omnidotdev/signet-app/pull/123) [`353d61b`](https://github.com/omnidotdev/signet-app/commit/353d61bce2cddccaaec9e31f73693aa8cf816d80) Thanks [@coopbri](https://github.com/coopbri)! - A workspace address typed with capital letters, like /@Acme, now opens the workspace at its lowercase address.
+
 ## 0.9.2
 
 ### Patch Changes
