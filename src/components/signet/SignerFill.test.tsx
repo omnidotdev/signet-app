@@ -1,6 +1,7 @@
 import { afterEach, describe, expect, spyOn, test } from "bun:test";
 
 import {
+  act,
   cleanup,
   fireEvent,
   render,
@@ -186,7 +187,10 @@ describe("SignerFill, a document with sensitive fields", () => {
       ),
     );
     render(<SignerFill token="tok" />);
-    fireEvent.click(await screen.findByRole("checkbox"));
+    const consent = await screen.findByText(/I agree to sign this document/);
+    await act(async () => {
+      fireEvent.click(consent);
+    });
     fireEvent.click(screen.getByRole("button", { name: "Finish and sign" }));
     expect(
       await screen.findByText(/Check the highlighted tax ID/),

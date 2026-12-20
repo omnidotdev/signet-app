@@ -50,6 +50,7 @@ import {
   textFontSizeCqh,
   toSignatureFont,
 } from "@/lib/signet/signatureFonts";
+import LabeledCheckbox from "./LabeledCheckbox";
 import {
   PdfPageSurface,
   ViewerControls,
@@ -831,9 +832,17 @@ const SignerFill = ({
         <p className="mt-2 text-muted-foreground text-sm">
           Thank you. This document has your signature.
           {!(completedAll || data.documentCompleted) &&
-            " You will be emailed the final copy once everyone has signed."}
+            (data.sensitive
+              ? " You will be emailed a link to the final copy once everyone has signed."
+              : " You will be emailed the final copy once everyone has signed.")}
         </p>
-        <div className="mt-6 flex flex-col items-center justify-center gap-2 sm:flex-row">
+        <div
+          className={`mt-6 flex flex-col items-center justify-center gap-3 ${
+            // a sealed copy's code steps need the full column; plain
+            // downloads sit side by side
+            data.sensitive ? "" : "sm:flex-row"
+          }`}
+        >
           {backHref ? (
             <a href={backHref}>
               <Button className="gap-2">View document</Button>
@@ -1061,19 +1070,13 @@ const SignerFill = ({
           </div>
 
           {/* Electronic-records consent (ESIGN / UETA) */}
-          <label className="mt-3 flex items-start gap-2.5 text-muted-foreground text-sm">
-            <input
-              type="checkbox"
-              checked={agreed}
-              onChange={(e) => setAgreed(e.target.checked)}
-              className="mt-0.5 size-4 shrink-0"
-            />
-            <span>
-              I agree to sign this document electronically, and that my
-              electronic signature and initials are the legal equivalent of my
-              handwritten signature and are binding.
-            </span>
-          </label>
+          <LabeledCheckbox
+            long
+            className="mt-3"
+            checked={agreed}
+            onChange={setAgreed}
+            label="I agree to sign this document electronically, and that my electronic signature and initials are the legal equivalent of my handwritten signature and are binding."
+          />
           {submitError && (
             <p className="mt-2 text-destructive text-sm">{submitError}</p>
           )}
@@ -1319,7 +1322,7 @@ const FieldOverlay = ({
           borderColor: color,
           background: checked ? `${color}33` : tint,
         }}
-        className={`flex items-center justify-center rounded border-2 ${ring}`}
+        className={`flex cursor-pointer items-center justify-center rounded border-2 ${ring}`}
       >
         {checked && (
           <Check className="size-[80%]" style={{ color }} strokeWidth={3} />

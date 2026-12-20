@@ -3,11 +3,13 @@ import { useNavigate, useRouteContext } from "@tanstack/react-router";
 import { FileSignature, Plus, Stamp, UploadCloud, X } from "lucide-react";
 import { useRef, useState } from "react";
 
+import { pdfDownloadName } from "@/lib/signet/saveBlob";
 import {
   ACCEPTED_UPLOAD_ATTR,
   UNSUPPORTED_UPLOAD_MSG,
   isAcceptedUpload,
 } from "@/lib/signet/uploadTypes";
+import LabeledCheckbox from "./LabeledCheckbox";
 
 type Mode = "self" | "send";
 
@@ -140,7 +142,7 @@ const UploadCard = ({ onSent }: Props) => {
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
       a.href = url;
-      a.download = `${docName || "document"}.pdf`;
+      a.download = pdfDownloadName(docName);
       a.click();
       URL.revokeObjectURL(url);
     } catch (e) {
@@ -407,31 +409,22 @@ const UploadCard = ({ onSent }: Props) => {
                   </button>
                 )}
                 {namedSigners.length > 1 && (
-                  <label className="flex items-center gap-2 text-sm">
-                    <input
-                      type="checkbox"
-                      checked={sequential}
-                      onChange={(e) => setSequential(e.target.checked)}
-                    />
-                    Sign in order
-                  </label>
+                  <LabeledCheckbox
+                    checked={sequential}
+                    onChange={setSequential}
+                    label="Sign in order"
+                  />
                 )}
-                <label className="flex items-center gap-2 text-sm">
-                  <input
-                    type="checkbox"
-                    checked={requireCode}
-                    onChange={(e) => setRequireCode(e.target.checked)}
-                  />
-                  Require an access code
-                </label>
-                <label className="flex items-center gap-2 text-sm">
-                  <input
-                    type="checkbox"
-                    checked={requireVerification}
-                    onChange={(e) => setRequireVerification(e.target.checked)}
-                  />
-                  Verify each signer by email (one-time code)
-                </label>
+                <LabeledCheckbox
+                  checked={requireCode}
+                  onChange={setRequireCode}
+                  label="Require an access code"
+                />
+                <LabeledCheckbox
+                  checked={requireVerification}
+                  onChange={setRequireVerification}
+                  label="Verify each signer by email (one-time code)"
+                />
                 {verificationNeedsEmail && (
                   <p className="text-destructive text-xs">
                     Email verification needs an email address for every signer.
@@ -448,16 +441,13 @@ const UploadCard = ({ onSent }: Props) => {
                 placeholder="Your name"
               />
               {!me && (
-                <label className="mt-3 flex items-start gap-2 text-muted-foreground text-sm">
-                  <input
-                    type="checkbox"
-                    className="mt-0.5"
-                    checked={selfConsent}
-                    onChange={(e) => setSelfConsent(e.target.checked)}
-                  />
-                  I agree to sign this document electronically and that my
-                  electronic signature is legally binding (ESIGN / UETA).
-                </label>
+                <LabeledCheckbox
+                  long
+                  className="mt-3"
+                  checked={selfConsent}
+                  onChange={setSelfConsent}
+                  label="I agree to sign this document electronically and that my electronic signature is legally binding (ESIGN / UETA)."
+                />
               )}
             </Field>
           )}

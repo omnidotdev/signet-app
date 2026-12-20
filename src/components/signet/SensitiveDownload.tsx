@@ -2,7 +2,11 @@ import { Button } from "@omnidotdev/thornberry/button";
 import { Download, Mail } from "lucide-react";
 import { useState } from "react";
 
-import { attachmentFilename, saveBlob } from "@/lib/signet/saveBlob";
+import {
+  attachmentFilename,
+  pdfDownloadName,
+  saveBlob,
+} from "@/lib/signet/saveBlob";
 
 /** A signer-facing message for a failed download-code step */
 const downloadError = (error?: string): string => {
@@ -92,7 +96,7 @@ const SensitiveDownload = ({
         blob,
         attachmentFilename(
           res.headers.get("content-disposition"),
-          `${documentName}.pdf`,
+          pdfDownloadName(documentName),
         ),
       );
       // each code works once, so a second download starts over

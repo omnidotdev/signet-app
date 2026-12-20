@@ -35,6 +35,7 @@ import {
   MESSAGE_MAX_LENGTH,
 } from "@/lib/signet/sendOptions";
 import { sensitiveFormatLabel } from "@/lib/signet/sensitiveFormat";
+import LabeledCheckbox from "./LabeledCheckbox";
 import {
   PdfPageSurface,
   ViewerControls,
@@ -644,15 +645,11 @@ const FieldEditor = ({ token }: { token: string }) => {
             </label>
           )}
           {selectedField && selectedField.type !== "date" && (
-            <label className="flex items-center gap-2 text-sm">
-              <input
-                type="checkbox"
-                className="size-4 accent-primary"
-                checked={selectedField.required !== false}
-                onChange={(e) => setSelectedRequired(e.target.checked)}
-              />
-              <span className="text-muted-foreground">Required</span>
-            </label>
+            <LabeledCheckbox
+              checked={selectedField.required !== false}
+              onChange={setSelectedRequired}
+              label="Required"
+            />
           )}
           <span className="flex-1" />
           <Button variant="outline" disabled={saving} onClick={save}>
