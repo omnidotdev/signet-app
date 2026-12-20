@@ -20,6 +20,14 @@ export const SENSITIVE_FORMAT_EXAMPLE: Record<SensitiveFormat, string> = {
   ein: "12-3456789",
 };
 
+/**
+ * How many boxes a tax ID fills on the form: one per digit plus one per dash,
+ * the way the W-9 prints its SSN and EIN rows. The signed PDF centers each
+ * character in its box, and the signing page mirrors that
+ */
+export const sensitiveCellCount = (format: SensitiveFormat): number =>
+  SENSITIVE_FORMAT_EXAMPLE[format].length;
+
 /** Short label for a sensitive field's format, "Sensitive" when it has none */
 export const sensitiveFormatLabel = (
   format: SensitiveFormat | null | undefined,

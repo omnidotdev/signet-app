@@ -68,6 +68,30 @@ describe("SignerTextField", () => {
     expect(input().value).toBe("123-45-6789");
   });
 
+  test("a tax ID shows one character per box, masked until shown", () => {
+    render(<Harness sensitive format="ssn" />);
+    fireEvent.change(input(), { target: { value: "12345" } });
+    const cells = () =>
+      [...screen.getByTestId("tax-id-cells").children].map(
+        (c) => c.textContent,
+      );
+    // 11 boxes: 3 digits, a dash, 2 digits, a dash, 4 digits
+    expect(cells()).toEqual(["•", "•", "•", "-", "•", "•", "", "", "", "", ""]);
+    fireEvent.click(screen.getByRole("button", { name: "Show value" }));
+    expect(cells()).toEqual(["1", "2", "3", "-", "4", "5", "", "", "", "", ""]);
+  });
+
+  test("an EIN fills its 10 boxes", () => {
+    render(<Harness sensitive format="ein" />);
+    fireEvent.change(input(), { target: { value: "123456789" } });
+    expect(screen.getByTestId("tax-id-cells").children.length).toBe(10);
+  });
+
+  test("an empty tax ID shows its placeholder and no boxes", () => {
+    render(<Harness sensitive format="ssn" />);
+    expect(screen.queryByTestId("tax-id-cells") === null).toBe(true);
+  });
+
   test("an EIN field inserts its single dash", () => {
     render(<Harness sensitive format="ein" />);
     fireEvent.change(input(), { target: { value: "123456789" } });
