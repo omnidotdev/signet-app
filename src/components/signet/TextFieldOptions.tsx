@@ -1,5 +1,7 @@
 import { NativeSelect } from "@omnidotdev/thornberry/native-select";
 
+import LabeledCheckbox from "./LabeledCheckbox";
+
 import type { SensitiveFormat } from "@/lib/signet/sensitiveFormat";
 
 /** The settings of a text field this control edits */
@@ -30,21 +32,15 @@ const TextFieldOptions = ({
   const sensitive = Boolean(field.sensitive);
   return (
     <>
-      <label className="flex items-center gap-2 text-sm">
-        <input
-          type="checkbox"
-          className="size-4 accent-primary"
-          checked={sensitive}
-          onChange={(e) =>
-            onChange(
-              e.target.checked
-                ? { sensitive: true }
-                : { sensitive: false, format: null },
-            )
-          }
-        />
-        <span className="text-muted-foreground">Sensitive</span>
-      </label>
+      <LabeledCheckbox
+        checked={sensitive}
+        onChange={(checked) =>
+          onChange(
+            checked ? { sensitive: true } : { sensitive: false, format: null },
+          )
+        }
+        label="Sensitive"
+      />
       {sensitive && (
         <label className="flex items-center gap-2 text-sm">
           <span className="text-muted-foreground">Format</span>

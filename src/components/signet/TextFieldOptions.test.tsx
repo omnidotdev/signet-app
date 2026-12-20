@@ -1,20 +1,28 @@
 import { afterEach, describe, expect, mock, test } from "bun:test";
 
-import { cleanup, fireEvent, render, screen } from "@testing-library/react";
+import {
+  act,
+  cleanup,
+  fireEvent,
+  render,
+  screen,
+} from "@testing-library/react";
 
 import TextFieldOptions from "./TextFieldOptions";
 
 afterEach(cleanup);
 
 describe("TextFieldOptions", () => {
-  test("marking a field sensitive offers the format choice and explains it", () => {
+  test("marking a field sensitive offers the format choice and explains it", async () => {
     const onChange = mock();
     const { rerender } = render(
       <TextFieldOptions field={{}} onChange={onChange} />,
     );
     expect(screen.queryByLabelText("Format") === null).toBe(true);
 
-    fireEvent.click(screen.getByLabelText("Sensitive"));
+    await act(async () => {
+      fireEvent.click(screen.getByText("Sensitive"));
+    });
     expect(onChange).toHaveBeenLastCalledWith({ sensitive: true });
 
     rerender(
@@ -36,7 +44,7 @@ describe("TextFieldOptions", () => {
     expect(onChange).toHaveBeenLastCalledWith({ format: null });
   });
 
-  test("turning sensitive off clears the format", () => {
+  test("turning sensitive off clears the format", async () => {
     const onChange = mock();
     render(
       <TextFieldOptions
@@ -44,7 +52,9 @@ describe("TextFieldOptions", () => {
         onChange={onChange}
       />,
     );
-    fireEvent.click(screen.getByLabelText("Sensitive"));
+    await act(async () => {
+      fireEvent.click(screen.getByText("Sensitive"));
+    });
     expect(onChange).toHaveBeenLastCalledWith({
       sensitive: false,
       format: null,

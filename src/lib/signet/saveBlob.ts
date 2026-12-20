@@ -1,4 +1,21 @@
 /**
+ * A PDF file name from a document's title, in lowercase kebab case
+ * ("MatterForge partner onboarding" becomes matterforge-partner-onboarding.pdf),
+ * mirroring the API's download names. Accents fold to plain letters and other
+ * scripts are kept
+ */
+export const pdfDownloadName = (title: string): string => {
+  const base = title
+    .replace(/\.(pdf|docx|png|jpe?g)$/i, "")
+    .normalize("NFKD")
+    .replace(/\p{M}/gu, "")
+    .toLowerCase()
+    .replace(/[^\p{L}\p{N}]+/gu, "-")
+    .replace(/^-+|-+$/g, "");
+  return `${base || "document"}.pdf`;
+};
+
+/**
  * The file name a `content-disposition` header asks for, or the fallback when
  * it names none.
  */
