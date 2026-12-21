@@ -92,8 +92,11 @@ describe("command palette conformance", () => {
     expect(adapterSource).not.toMatch(
       /(?:const|let|var|enum)\s+GLOBAL_HOTKEYS\b/,
     );
-    // and it must not reach past the shared surface into the raw hook library
+    // and it must not reach past the shared surface into a raw hook library
     expect(adapterSource).not.toMatch(/from\s+["']react-hotkeys-hook["']/);
+    expect(adapterSource).not.toMatch(
+      /from\s+["']@tanstack\/react-hotkeys["']/,
+    );
   });
 
   test("root layout mounts the palette once", () => {
