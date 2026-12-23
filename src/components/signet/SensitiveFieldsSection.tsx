@@ -1,10 +1,10 @@
 import { Button } from "@omnidotdev/thornberry/button";
+import { ConfirmDialog } from "@omnidotdev/thornberry/confirm-dialog";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { Eye, EyeOff, Lock } from "lucide-react";
 import { useEffect, useState } from "react";
 import { toast } from "sonner";
 
-import ConfirmDialog from "@/components/signet/ConfirmDialog";
 import { sensitiveFormatLabel } from "@/lib/signet/sensitiveFormat";
 
 import type { SensitiveFormat } from "@/lib/signet/sensitiveFormat";
@@ -160,7 +160,9 @@ const SensitiveFieldsSection = ({
         title="Reveal this value?"
         description="Each reveal is recorded in the document's history."
         confirmLabel="Reveal"
-        busy={reveal.isPending}
+        confirmVariant="solid"
+        pendingLabel="Revealing..."
+        isPending={reveal.isPending}
         onConfirm={() => {
           if (confirming) reveal.mutate(confirming.id);
         }}
