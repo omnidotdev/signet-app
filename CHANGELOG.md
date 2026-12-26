@@ -1,5 +1,25 @@
 # @omnidotdev/signet-app
 
+## 0.10.0
+
+### Minor Changes
+
+- [#121](https://github.com/omnidotdev/signet-app/pull/121) [`8063a9a`](https://github.com/omnidotdev/signet-app/commit/8063a9a9bd74522a49a5b5b73e787254a4669e3e) Thanks [@coopbri](https://github.com/coopbri)! - Mark a text field as sensitive, for a tax ID like an SSN or EIN: its value is encrypted, shown masked, and never emailed. Signet also includes a built-in W-9 template.
+
+### Patch Changes
+
+- [#126](https://github.com/omnidotdev/signet-app/pull/126) [`de47080`](https://github.com/omnidotdev/signet-app/commit/de470800e79b6973fde9998d17ca066d0f9f2289) Thanks [@coopbri](https://github.com/coopbri)! - Self-hosted installs no longer trust a client-sent `cf-connecting-ip` or `x-real-ip` header for sign-in rate limits or the signer IP recorded in the audit trail. Set `TRUSTED_PROXY_HEADERS=cf-connecting-ip` when the app runs behind Cloudflare.
+
+- [#123](https://github.com/omnidotdev/signet-app/pull/123) [`353d61b`](https://github.com/omnidotdev/signet-app/commit/353d61bce2cddccaaec9e31f73693aa8cf816d80) Thanks [@coopbri](https://github.com/coopbri)! - A workspace address typed with capital letters, like /@Acme, now opens the workspace at its lowercase address.
+
+- [#125](https://github.com/omnidotdev/signet-app/pull/125) [`2c2436d`](https://github.com/omnidotdev/signet-app/commit/2c2436db2d8a221678b723a527047e522b239a7d) Thanks [@coopbri](https://github.com/coopbri)! - The signing completion page stacks its download and certificate buttons cleanly, checkboxes use the standard style with a pointer cursor, and downloaded files get clean names like `matterforge-partner-onboarding.pdf`.
+
+- [#124](https://github.com/omnidotdev/signet-app/pull/124) [`5035f17`](https://github.com/omnidotdev/signet-app/commit/5035f1700baaf8bdec0f799ea1cc6f896821b238) Thanks [@coopbri](https://github.com/coopbri)! - A Social Security or employer ID number now fills the form's boxes one character at a time while you type, the same way it prints on the signed copy.
+
+- [#94](https://github.com/omnidotdev/signet-app/pull/94) [`78d9e13`](https://github.com/omnidotdev/signet-app/commit/78d9e1386d02102b96684ac4614b2cf67266aafa) Thanks [@coopbri](https://github.com/coopbri)! - Dialogs, confirmations, menus, cards, avatars, and tables now use the shared Omni components, so they match the rest of Omni: dialogs keep a gutter on phones and scroll when tall, menu items show a pointer, and long menus scroll instead of clipping.
+
+  Press `?` anywhere, or pick "Keyboard shortcuts" in the command palette, to see every keyboard shortcut.
+
 ## 0.9.2
 
 ### Patch Changes
