@@ -50,6 +50,22 @@ describe("SignerFill, a link that can no longer be signed", () => {
 });
 
 describe("SignerFill, after signing", () => {
+  test("the finished page's buttons share one width", async () => {
+    for (const sensitive of [true, false]) {
+      serve({ alreadySigned: true, documentCompleted: true, sensitive });
+      render(<SignerFill token="tok" />);
+      const certificate = await screen.findByRole("button", {
+        name: "Certificate of completion",
+      });
+      const copy = screen.getByRole("button", {
+        name: sensitive ? "Email me a code" : "Download signed PDF",
+      });
+      expect(certificate.className).toContain("w-full");
+      expect(copy.className).toContain("w-full");
+      cleanup();
+    }
+  });
+
   test("waiting on others: no download yet, the final copy comes by email", async () => {
     serve({ alreadySigned: true });
     render(<SignerFill token="tok" />);

@@ -113,14 +113,18 @@ const SensitiveDownload = ({
   };
 
   return (
-    <div className="flex w-full max-w-xs flex-col items-center gap-2">
+    <div className="flex w-full flex-col gap-3">
       {step === "start" ? (
         <>
           <p className="text-muted-foreground text-sm">
             This document holds sensitive information, so the signed copy
             downloads with a one-time code.
           </p>
-          <Button className="gap-2" disabled={busy} onClick={requestCode}>
+          <Button
+            className="w-full gap-2"
+            disabled={busy}
+            onClick={requestCode}
+          >
             <Mail className="size-4" />
             {busy ? "Sending..." : "Email me a code"}
           </Button>
