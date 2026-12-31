@@ -838,16 +838,11 @@ const SignerFill = ({
               ? " You will be emailed a link to the final copy once everyone has signed."
               : " You will be emailed the final copy once everyone has signed.")}
         </p>
-        <div
-          className={`mt-6 flex flex-col items-center justify-center gap-3 ${
-            // a sealed copy's code steps need the full column; plain
-            // downloads sit side by side
-            data.sensitive ? "" : "sm:flex-row"
-          }`}
-        >
+        {/* one column, so every button here is the same width */}
+        <div className="mx-auto mt-6 flex w-full max-w-xs flex-col gap-3">
           {backHref ? (
             <a href={backHref}>
-              <Button className="gap-2">View document</Button>
+              <Button className="w-full gap-2">View document</Button>
             </a>
           ) : !(completedAll || data.documentCompleted) ? null : (
             <>
@@ -858,13 +853,13 @@ const SignerFill = ({
                 />
               ) : (
                 <a href={`${base}/download`}>
-                  <Button className="gap-2">
+                  <Button className="w-full gap-2">
                     <Download className="size-4" /> Download signed PDF
                   </Button>
                 </a>
               )}
               <a href={`${base}/certificate`}>
-                <Button variant="outline" className="gap-2">
+                <Button variant="outline" className="w-full gap-2">
                   <FileCheck className="size-4" /> Certificate of completion
                 </Button>
               </a>
